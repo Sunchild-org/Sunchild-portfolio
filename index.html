@@ -6,7 +6,7 @@
 <title>Sunchild — Websites that feel like your business</title>
 <meta name="description" content="Sunchild is a Lagos web studio run by Samson, building unique, fast websites and apps for brands that want to stand out and take orders on WhatsApp.">
 <meta name="theme-color" content="#0A0A0B">
-<link rel="canonical" href="https://sunchild.vercel.app/">
+<link rel="canonical" href="https://sunchild-portfolio.vercel.app/">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="author" content="Samson · Sunchild">
@@ -17,8 +17,8 @@
 <meta property="og:site_name" content="Sunchild">
 <meta property="og:title" content="Sunchild — Websites that feel like your business">
 <meta property="og:description" content="I study your trade, then design and build a site your customers can order from in a minute. Lagos · Nigeria & UK clients.">
-<meta property="og:url" content="https://sunchild.vercel.app/">
-<meta property="og:image" content="https://sunchild.vercel.app/og-image.jpg">
+<meta property="og:url" content="https://sunchild-portfolio.vercel.app/">
+<meta property="og:image" content="https://sunchild-portfolio.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sunchild — Websites that feel like your business">
@@ -26,16 +26,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sunchild — Websites that feel like your business">
 <meta name="twitter:description" content="Unique, fast websites and apps for brands that want to stand out.">
-<meta name="twitter:image" content="https://sunchild.vercel.app/og-image.jpg">
+<meta name="twitter:image" content="https://sunchild-portfolio.vercel.app/og-image.jpg">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Sunchild",
-  "url": "https://sunchild.vercel.app/",
-  "image": "https://sunchild.vercel.app/og-image.jpg",
-  "logo": "https://sunchild.vercel.app/icon-512.png",
+  "url": "https://sunchild-portfolio.vercel.app/",
+  "image": "https://sunchild-portfolio.vercel.app/og-image.jpg",
+  "logo": "https://sunchild-portfolio.vercel.app/icon-512.png",
   "description": "Sunchild is a Lagos web studio run by Samson, building unique, fast websites and apps for brands that want to stand out and take orders on WhatsApp.",
   "founder": {
     "@type": "Person",
@@ -5079,6 +5079,9 @@
 
   document.querySelectorAll("[data-shot]").forEach((img) => {
     img.src = SHOTS[img.dataset.shot];
+    if (!img.alt) {
+      img.alt = { fashion: "Irisimi website on a phone", events: "Becker's Events & Pastries website on a phone", apps: "Farmaid app on a phone" }[img.dataset.shot] || "";
+    }
   });
 </script>
 

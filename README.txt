@@ -18,13 +18,13 @@ WHAT'S IN THE FOLDER
   GITHUB            set to https://github.com/Sunchild-org — change if you prefer your personal profile
 
 2. YOUR WEB ADDRESS  (important for share previews and Google)
-  The site uses https://sunchild.vercel.app as its address.
-  If your address is different, find-and-replace "https://sunchild.vercel.app"
+  The site uses https://sunchild-portfolio.vercel.app as its address.
+  If your address is different, find-and-replace "https://sunchild-portfolio.vercel.app"
   in index.html, robots.txt and sitemap.xml with your real address.
 
 3. PUT IT ONLINE (Vercel, free)
   vercel.com > Add New > Project > upload this folder (or push it to GitHub and import).
-  Project name "sunchild" gives you sunchild.vercel.app if it's free.
+  Live address: https://sunchild-portfolio.vercel.app
 
 4. WHEN A CLIENT GOES LIVE
   In CASES (inside index.html): set status: "live", url: "https://...", and add a real result
