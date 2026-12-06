@@ -4460,6 +4460,14 @@
 
   .f-scene { inset: 0; }
 
+  .f-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  .film.has-gl .f-gl { display: block; }
+  .film.has-gl .f-sky,
+  .film.has-gl .f-water,
+  .film.has-gl .f-horizon,
+  .film.has-gl .f-vignette { display: none; }
+  .film.has-gl .f-grain { opacity: 0.05; }
+
   /* --- sky --- */
   .f-sky {
     position: absolute;
@@ -4768,6 +4776,7 @@
 <!-- ================= The sunrise film (opening) ================= -->
 <div class="film" id="film" aria-hidden="true">
   <div class="f-scene" id="f-scene">
+    <canvas class="f-gl" id="f-gl"></canvas>
     <div class="f-sky">
       <div class="f-dawn f-dawn-1"></div>
       <div class="f-dawn f-dawn-2"></div>
@@ -4840,6 +4849,70 @@
     });
   })();
 </script>
+<script>
+  /* The sunrise is rendered live with WebGL: real sky scattering, lit clouds and a moving sea.
+     If WebGL is missing or fails, the film falls back to the drawn version underneath. */
+  (function () {
+    var root = document.documentElement, film = document.getElementById("film");
+    if (!film || !root.classList.contains("intro-full")) { return; }
+    var canvas = document.getElementById("f-gl"), gl = null;
+    try { gl = canvas.getContext("webgl", { antialias: false, alpha: false, depth: false, powerPreference: "high-performance" }); } catch (e) {}
+    if (!gl) { return; }
+    var FS = "precision highp float;\nuniform vec2 uRes;      // canvas pixels\nuniform float uHz;      // horizon row from top, 0..1\nuniform float uSunR;    // sun radius as fraction of height\nuniform float uT;       // 0 night .. 1 sun half risen\nuniform float uTime;    // seconds, for waves and clouds\nuniform float uFov;     // 2*tan(fov/2) per screen height\nconst float PI = 3.14159265;\nconst float RE = 6360e3, RA = 6420e3;\nconst vec3 BR = vec3(5.8e-6, 13.5e-6, 33.1e-6);\nconst float BM = 8e-6, HR = 7994., HM = 1200.;\nvec2 raySphere(vec3 ro, vec3 rd, float r){\n  float b = dot(ro, rd), c = dot(ro, ro) - r*r, d = b*b - c;\n  if (d < 0.) return vec2(-1.);\n  d = sqrt(d); return vec2(-b - d, -b + d);\n}\nvec3 atmosphere(vec3 rd, vec3 sd, out vec3 sunT){\n  vec3 ro = vec3(0., RE + 2., 0.);\n  float tMax = raySphere(ro, rd, RA).y;\n  vec2 tg = raySphere(ro, rd, RE);\n  if (tg.x > 0.) tMax = min(tMax, tg.x);\n  const int N = 12, M = 6;\n  float seg = tMax / float(N), odR = 0., odM = 0.;\n  vec3 sR = vec3(0.), sM = vec3(0.);\n  float mu = dot(rd, sd);\n  float pR = 3./(16.*PI)*(1.+mu*mu);\n  float g = .8;\n  float pM = 3./(8.*PI)*((1.-g*g)*(1.+mu*mu))/((2.+g*g)*pow(1.+g*g-2.*g*mu,1.5));\n  for (int i=0;i<N;i++){\n    vec3 p = ro + rd*(seg*(float(i)+.5));\n    float h = length(p)-RE;\n    float hr = exp(-h/HR)*seg, hm = exp(-h/HM)*seg;\n    odR += hr; odM += hm;\n    float tl = raySphere(p, sd, RA).y, sl = tl/float(M), lR=0., lM=0.;\n    bool ok = true;\n    for (int j=0;j<M;j++){\n      vec3 q = p + sd*(sl*(float(j)+.5));\n      float hq = length(q)-RE;\n      if (hq < 0.) { ok = false; break; }\n      lR += exp(-hq/HR)*sl; lM += exp(-hq/HM)*sl;\n    }\n    if (ok){\n      vec3 tau = BR*(odR+lR) + BM*1.1*(odM+lM);\n      vec3 at = exp(-tau);\n      sR += at*hr; sM += at*hm;\n    }\n  }\n  float tl = raySphere(ro, sd, RA).y, sl = tl/8., lR=0., lM=0.;\n  for (int j=0;j<8;j++){ vec3 q = ro + sd*(sl*(float(j)+.5)); float hq = max(length(q)-RE,0.); lR += exp(-hq/HR)*sl; lM += exp(-hq/HM)*sl; }\n  sunT = exp(-(BR*lR + BM*1.1*lM));\n  return 20.*(sR*BR*pR + sM*BM*pM);\n}\nfloat hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }\nfloat noise(vec2 p){\n  vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);\n  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y);\n}\nfloat fbm(vec2 p){ float a=.5, s=0.; mat2 m = mat2(1.6,1.2,-1.2,1.6); for(int i=0;i<6;i++){ s+=a*noise(p); p=m*p; a*=.5; } return s; }\nfloat waves(vec2 p){\n  float t = uTime;\n  float h = 0.;\n  h += .55*sin(dot(p, vec2(.0,1.))*.9  + t*1.3);\n  h += .35*sin(dot(p, vec2(.6,.8))*1.7 + t*1.9);\n  h += .25*sin(dot(p, vec2(-.7,.7))*2.6 + t*2.3);\n  h += .9*(fbm(p*vec2(.9,1.6) + vec2(t*.25, t*.6)) - .5);\n  h += .15*(noise(p*vec2(5.,9.) + vec2(0., t*1.8)) - .5);\n  return h;\n}\nvec3 tone(vec3 c){ // ACES fit\n  c *= 1.0;\n  return clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14), 0., 1.);\n}\nvec3 skyCol(vec3 rd, vec3 sd, out vec3 sunT, bool clouds){\n  vec3 c = atmosphere(normalize(vec3(rd.x, max(rd.y, .0005), rd.z)), sd, sunT);\n  float hi = smoothstep(.015, .38, rd.y);\n  c = mix(c, c*vec3(.42,.62,1.35) + vec3(.002,.003,.012), hi);\n  float belt = smoothstep(.01, .07, rd.y) * smoothstep(.32, .07, rd.y);\n  c *= mix(vec3(1.), vec3(1.18, .80, 1.05), belt);\n  if (clouds && rd.y > 0.003){\n    float tc = 1500./rd.y;\n    vec2 cp = rd.xz*tc*.00032 + vec2(uTime*.015, 0.);\n    float d = fbm(cp*vec2(.7,1.5));\n    d = smoothstep(.40, .72, d) * smoothstep(.025,.13, rd.y);\n    float mu = max(dot(rd, sd), 0.);\n    float under = fbm(cp*vec2(.7,1.5)+.05);\n    float edge = smoothstep(.8, .45, fbm(cp*vec2(.7,1.5)));\n    float day = smoothstep(-.11, .0, sd.y);\n    vec3 warm = (vec3(1.,.36,.34)*(.05+3.4*day) + vec3(1.,.72,.4)*3.*pow(mu,14.)*day);\n    vec3 lit = warm*(.035 + .05*edge);\n    vec3 amb = c*.45 + vec3(.004,.003,.010);\n    vec3 cc = mix(lit*1.6, amb + lit*.4, .35 + .5*under);\n    cc *= .55 + .45*smoothstep(-.1, .2, sd.y + .08);\n    c = mix(c, cc, d*.92);\n  }\n  return c;\n}\nvoid main(){\n  vec2 f = gl_FragCoord.xy;\n  float y = (f.y - (1.-uHz)*uRes.y) / uRes.y;\n  float x = (f.x - .5*uRes.x) / uRes.y;\n  vec3 rd = normalize(vec3(x*uFov, y*uFov, 1.));\n  float e = mix(-0.115, 0.0, smoothstep(0., 1., uT));\n  float sunAng = atan(uSunR*uFov);\n  float discE = mix(-2.6*sunAng, 0.0, smoothstep(.35, 1., uT));\n  vec3 sd = normalize(vec3(0., sin(max(e,-0.115)), cos(e)));\n  vec3 dd = normalize(vec3(0., sin(discE), cos(discE)));\n  vec3 sunT;\n  vec3 col;\n  float glow = 1.;\n  if (rd.y >= 0.){\n    col = skyCol(rd, sd, sunT, true);\n    float a = acos(clamp(dot(rd, dd), -1., 1.));\n    if (a < sunAng){\n      float r = a/sunAng;\n      float limb = .6 + .4*sqrt(1.-r*r);\n      float lum = dot(sunT, vec3(.3,.5,.2));\n      vec3 sc = mix(vec3(1.,.32,.06), vec3(1.,.82,.55), smoothstep(.0,.5,lum))*(9.+30.*lum)*limb;\n      col = mix(col, sc, smoothstep(1., .96, r));\n    }\n    col += sunT*vec3(1.,.8,.55)*(.9*exp(-a*a/(sunAng*sunAng*9.)) + .25*exp(-a/(sunAng*7.))) * smoothstep(-.3,1.,uT);\n  } else {\n    float camH = 2.2;\n    float t = camH / -rd.y;\n    vec3 p = rd*t;\n    vec2 q = p.xz*vec2(.55,.32);\n    float eps = .02 + t*.0006;\n    float h0 = waves(q);\n    vec3 n = normalize(vec3((waves(q+vec2(eps,0.))-h0)/eps*.035, 1., (waves(q+vec2(0.,eps))-h0)/eps*.05));\n    float flat_ = smoothstep(25., 600., t);\n    n = normalize(mix(n, vec3(0,1,0), flat_*.85));\n    vec3 rr = reflect(rd, n); rr.y = abs(rr.y);\n    vec3 sTmp;\n    vec3 refl = skyCol(rr, sd, sTmp, true);\n    float a = acos(clamp(dot(rr, dd), -1., 1.));\n    float gl = smoothstep(sunAng*1.25, sunAng*.2, a);\n    float spec = pow(max(dot(rr, dd), 0.), 2400.);\n    vec3 sun2;\n    atmosphere(vec3(0.,.01,1.), sd, sun2);\n    refl += sTmp*0. ;\n    float fres = .04 + .96*pow(1.-max(dot(-rd, n),0.), 5.);\n    vec3 deep = vec3(.004,.010,.016) + atmosphere(vec3(0.,.3,1.), sd, sun2)*.05;\n    col = mix(deep, refl*.75, fres);\n    vec3 sunC; atmosphere(dd, sd, sunC);\n    vec3 gc = mix(vec3(1.,.4,.1), vec3(1.,.85,.6), smoothstep(0.,.5,dot(sunC,vec3(.3,.5,.2))));\n    col += gc*(gl*6. + spec*90.) * smoothstep(.2, 1., uT) * (1.-flat_*.3);\n    vec3 hz; vec3 hcol = atmosphere(normalize(vec3(rd.x,.001,1.)), sd, hz);\n    col = mix(col, hcol, smoothstep(150., 2500., t)*.9);\n  }\n  float expo = mix(3.2, .95, smoothstep(0., .8, uT));\n  col = tone(col*expo);\n  col = pow(col, vec3(1./2.2));\n  col = mix(vec3(dot(col, vec3(.299,.587,.114))), col, 1.18);\n  if (rd.y > .04) {\n    vec2 sc = floor(f / (uRes.y / 520.));\n    float s = step(.9975, hash(sc)) * (1. - smoothstep(.05, .5, uT)) * smoothstep(.04, .3, rd.y);\n    col += vec3(s * (.5 + .5 * hash(sc + 3.1)));\n  }\n  vec2 uv = f/uRes; col *= .82 + .18*smoothstep(1.2, .3, length((uv-.5)*vec2(1.,1.3)));\n  col += (hash(f + uTime) - .5)/255.;\n  gl_FragColor = vec4(col, 1.);\n}";
+    function shader(type, src) {
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(s)); }
+      return s;
+    }
+    var prog, U = {};
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { throw new Error("link"); }
+    } catch (e) { return; }
+    gl.useProgram(prog);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ["uRes", "uHz", "uSunR", "uT", "uTime", "uFov"].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+
+    var scale = 1, T = 0, t0 = performance.now(), slow = 0, alive = true, raf = 0;
+    function resize() {
+      var W = window.innerWidth, H = window.innerHeight;
+      var budget = Math.sqrt(380000 / (W * H));
+      var s = Math.min(1, budget) * scale;
+      canvas.width = Math.max(2, Math.round(W * s)); canvas.height = Math.max(2, Math.round(H * s));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      var L = Math.min(W * 0.46, H * 0.3, 260);
+      gl.uniform2f(U.uRes, canvas.width, canvas.height);
+      gl.uniform1f(U.uHz, 0.56);
+      gl.uniform1f(U.uSunR, (L * 14 / 48) / H);
+      gl.uniform1f(U.uFov, 2 * Math.tan(40 * Math.PI / 360));
+    }
+    function frame(now) {
+      if (!alive) { return; }
+      var a = performance.now();
+      gl.uniform1f(U.uT, T);
+      gl.uniform1f(U.uTime, 3 + (now - t0) / 1000);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      // Weak phone: draw fewer pixels rather than stutter
+      if (performance.now() - a > 28 && scale > 0.5) { if (++slow > 3) { scale *= 0.75; slow = 0; resize(); } }
+      raf = requestAnimationFrame(frame);
+    }
+    canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); alive = false; film.classList.remove("has-gl"); });
+    resize();
+    window.addEventListener("resize", resize);
+    film.classList.add("has-gl");
+    raf = requestAnimationFrame(frame);
+    window.sunriseGL = {
+      set: function (v) { T = v; },
+      stop: function () { alive = false; cancelAnimationFrame(raf); window.removeEventListener("resize", resize); }
+    };
+  })();
+</script>
+
 
 <a class="skip" href="#work">Skip to work</a>
 
@@ -5803,6 +5876,7 @@
       eyebrow.textContent = eyebrowText;
       title.revert();
       lead.revert();
+      if (window.sunriseGL) { window.sunriseGL.stop(); }
       film.remove();
       finishIntro();
     }
@@ -5828,6 +5902,16 @@
     tl.to(".f-cloud-1, .f-cloud-3", { xPercent: 4, duration: 4, ease: "none" }, 0);
     tl.to(".f-cloud-2, .f-cloud-4", { xPercent: -4, duration: 4, ease: "none" }, 0);
     tl.to(".f-water-lit", { opacity: 1, duration: 2.4, ease: "power1.inOut" }, 0.8);
+
+    // Live WebGL sunrise (when available)
+    const glSun = { v: 0 };
+    tl.to(glSun, {
+      v: 1,
+      duration: 2.95,
+      ease: "power1.inOut",
+      onUpdate() { if (window.sunriseGL) { window.sunriseGL.set(glSun.v); } }
+    }, 0.1);
+    tl.call(() => { if (window.sunriseGL) { window.sunriseGL.stop(); } }, null, 4.4);
 
     // 2. The sun breaks the horizon: deep orange low down, brighter as it climbs
     tl.to("#f-sun", { y: 0, scaleY: 1, duration: 2.1, ease: "power2.out" }, 0.9);
