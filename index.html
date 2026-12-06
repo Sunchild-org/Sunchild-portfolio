@@ -5002,7 +5002,7 @@
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="eyebrow" id="eyebrow" data-intro>Web designer &amp; developer · Lagos</p>
-        <h1 class="hero-title" id="hero-title" data-intro>Websites that feel like <em>your<span class="underline" aria-hidden="true"></span></em> business.</h1>
+        <h1 class="hero-title" id="hero-title" data-intro>Websites that feel like <em>your</em> business.</h1>
         <p class="hero-lead" id="hero-lead" data-intro>I study your trade, then design and build a site your customers can order from in a minute.</p>
 
         <div class="hero-actions">
@@ -5985,7 +5985,6 @@
     }, T);
 
     tl.from(title.chars, { yPercent: 110, opacity: 0, rotate: 6, duration: 0.8, stagger: 0.02, ease: "power4.out" }, T + 0.1);
-    tl.to(".hero-title .underline", { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, T + 0.9);
     tl.from(lead.lines, { yPercent: 100, duration: 0.75, stagger: 0.08 }, T + 0.6);
     tl.from(".hero-actions .btn", { y: 30, opacity: 0, duration: 0.75, stagger: 0.08 }, T + 0.75);
     tl.to(".shine", { x: "320%", duration: 0.9, ease: "power2.inOut" }, T + 1.4);
@@ -6067,11 +6066,6 @@
       duration: 0.8,
       stagger: 0.07
     }, 0.05);
-
-    tl.to(".hero-title .underline", {
-      scaleX: 1,
-      duration: 0.6
-    }, 0.4);
 
     revealShowcase(tl, 0.2);
   }
