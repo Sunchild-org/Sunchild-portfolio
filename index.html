@@ -4939,6 +4939,11 @@
     .footer-col:last-child { grid-column: auto; }
     .site-footer .footer-links { flex-direction: row; }
   }
+
+  /* Easier to tap: footer links and back-to-top at least 44px */
+  .footer-col a { min-height: 44px; }
+  .to-top i { width: 44px; height: 44px; }
+  .site-footer .footer-base { min-height: 48px; }
 </style>
 </head>
 <body>
@@ -5429,7 +5434,7 @@
       <article class="pack is-rec" data-pack="booking">
         <header class="pack-top">
           <h3 class="pack-name">Booking</h3>
-          <span class="pack-badge">Most chosen</span>
+          <span class="pack-badge">Recommended</span>
         </header>
         <p class="pack-line">Customers order or book in a minute, and every request is saved.</p>
         <p class="pack-price"><span class="sr-only" data-price-text></span><span class="board" data-board aria-hidden="true"></span></p>
@@ -6070,11 +6075,12 @@
     }
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: cleanUp });
+    tl.timeScale(1.65);   // whole opening runs in about 4 seconds
 
     document.getElementById("f-skip").addEventListener("click", () => tl.progress(1));
     film.addEventListener("click", (event) => {
       if (event.target.id !== "f-skip" && tl.time() > 1.2) {
-        tl.timeScale(3);
+        tl.timeScale(5);
       }
     });
 
