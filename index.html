@@ -4770,6 +4770,175 @@
     cursor: pointer;
     z-index: 2;
   }
+
+  /* =========================================================
+     Step 11: a more professional footer
+     ========================================================= */
+  .site-footer {
+    position: relative;
+    max-width: 1280px;
+    padding: 0 20px 28px;
+    overflow: hidden;
+  }
+
+  .site-footer .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 20px;
+    padding: 48px 0 40px;
+    border-top: 1px solid rgba(242, 237, 228, 0.12);
+  }
+
+  .footer-brand { grid-column: 1 / -1; }
+
+  .footer-brand .brand { display: inline-flex; }
+
+  .site-footer .footer-line {
+    max-width: 34ch;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--soft);
+  }
+
+  .footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 8px 14px;
+    border: 1px solid rgba(242, 237, 228, 0.14);
+    border-radius: 999px;
+    background: rgba(20, 20, 22, 0.55);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .footer-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3DDC84;
+    box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.5);
+    animation: footPulse 2.6s ease-out infinite;
+  }
+
+  @keyframes footPulse {
+    0% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.5); }
+    70%, 100% { box-shadow: 0 0 0 9px rgba(61, 220, 132, 0); }
+  }
+
+  .footer-sep { opacity: 0.4; }
+
+  .footer-col h3 {
+    margin: 0 0 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    font-size: 15px;
+    color: var(--soft);
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  .footer-col a[hidden] { display: none; }
+
+  .footer-col a:hover { color: var(--paper); transform: translateX(3px); }
+
+  .fl-arrow {
+    font-size: 12px;
+    color: var(--sun, #FFB21A);
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .footer-col a:hover .fl-arrow { opacity: 1; transform: none; }
+
+  .footer-col:last-child { grid-column: 1 / -1; }
+
+  .footer-mark {
+    margin: 8px 0 26px;
+    padding-bottom: 0.08em;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(60px, 20.5vw, 250px);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    background: linear-gradient(180deg, rgba(255, 178, 26, 0.34) 0%, rgba(255, 107, 26, 0.12) 55%, rgba(255, 107, 26, 0) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .site-footer .footer-base {
+    position: relative;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(242, 237, 228, 0.12);
+  }
+
+  .to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .to-top i {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(242, 237, 228, 0.2);
+    border-radius: 50%;
+    font-style: normal;
+    font-size: 15px;
+    color: var(--paper);
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+
+  @media (max-width: 520px) { .to-top span { display: none; } .fb-by { display: none; } }
+
+  .to-top:hover i { background: var(--sun, #FFB21A); color: #0A0A0B; border-color: transparent; transform: translateY(-3px); }
+
+  @media (min-width: 960px) {
+    .site-footer { padding: 0 40px 34px; }
+
+    .site-footer .footer-inner {
+      grid-template-columns: 1.7fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding: 72px 0 56px;
+    }
+
+    .footer-brand { grid-column: auto; }
+    .footer-col:last-child { grid-column: auto; }
+    .site-footer .footer-links { flex-direction: row; }
+  }
 </style>
 </head>
 <body>
@@ -5414,29 +5583,48 @@
         <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-s"/></svg></span>
         <span class="brand-name">sunchild</span>
       </a>
-      <p class="footer-line">Websites that feel like your business. Made in Lagos.</p>
+      <p class="footer-line">Websites and apps for brands that want to stand out. Designed and built in Lagos.</p>
+      <p class="footer-status"><span class="footer-dot" aria-hidden="true"></span>Taking new projects<span class="footer-sep" aria-hidden="true">·</span><span data-lagos-time>--:--</span> in Lagos</p>
     </div>
 
-    <ul class="footer-links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#packages">Packages</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
+    <nav class="footer-col" aria-label="Explore">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
 
-    <ul class="footer-links">
-      <li><a href="https://wa.me/2349047369961" data-wa>WhatsApp</a></li>
-      <li><a href="https://www.fiverr.com/" data-fiverr>Fiverr</a></li>
-      <li><a href="#" data-github hidden>GitHub</a></li>
-      <li><a href="#" data-instagram hidden>Instagram</a></li>
-      <li><a href="#" data-email hidden>Email</a></li>
-    </ul>
+    <nav class="footer-col" aria-label="Services">
+      <h3>Services</h3>
+      <ul>
+        <li><a href="#packages">Business websites</a></li>
+        <li><a href="#packages">Online ordering</a></li>
+        <li><a href="#work">Web apps</a></li>
+        <li><a href="#packages">Monthly care</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Contact">
+      <h3>Say hello</h3>
+      <ul>
+        <li><a href="https://wa.me/2349047369961" data-wa>WhatsApp <span class="fl-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="#" data-email hidden>Email <span class="fl-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="#" data-instagram hidden>Instagram <span class="fl-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="#" data-github hidden>GitHub <span class="fl-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.fiverr.com/" data-fiverr>Fiverr <span class="fl-arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
   </div>
 
+  <div class="footer-mark" aria-hidden="true">sunchild</div>
+
   <div class="footer-base">
-    <span>© <span id="year">2026</span> Sunchild</span>
-    <a href="#top" class="to-top">Back to top ↑</a>
+    <span class="fb-copy">© <span id="year">2026</span> Sunchild<span class="fb-by"> · Made by Samson</span></span>
+    <a href="#top" class="to-top" aria-label="Back to top"><span>Back to top</span><i aria-hidden="true">↑</i></a>
   </div>
 </footer>
 
@@ -7411,7 +7599,7 @@
      About: live time in Lagos
      ========================================================= */
   function initLagosClock() {
-    const el = document.getElementById("lagos-time");
+    const els = document.querySelectorAll("#lagos-time, [data-lagos-time]");
     let format;
 
     try {
@@ -7421,12 +7609,13 @@
         minute: "2-digit"
       });
     } catch (error) {
-      el.parentElement.textContent = "Lagos, Nigeria";
+      els.forEach((el) => { el.parentElement.textContent = "Lagos, Nigeria"; });
       return;
     }
 
     function update() {
-      el.textContent = format.format(new Date());
+      const now = format.format(new Date());
+      els.forEach((el) => { el.textContent = now; });
     }
 
     update();
