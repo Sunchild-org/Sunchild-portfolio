@@ -496,7 +496,7 @@
   .picker {
     position: absolute;
     left: 20px;
-    bottom: 64px;
+    bottom: 50px;
     width: 148px;
     z-index: 3;
   }
@@ -1459,6 +1459,36 @@
   .case.open {
     border-style: dashed;
     background: transparent;
+  }
+
+  /* Olona card: concept badge and tag line */
+  .case-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(244, 241, 236, 0.32);
+    background: rgba(11, 11, 12, 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #F4F1EC;
+  }
+
+  .case-tags {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8C877E;
   }
 
   .case.open .case-preview {
@@ -4254,7 +4284,7 @@
   .csx-result .csx-num span { color: rgba(255, 255, 255, 0.8); }
   .csx-result .csx-num::after { background: rgba(255, 255, 255, 0.25); }
 
-  .csx-result p:last-child {
+  .csx-result #cs-result {
     margin-top: 10px;
     font-size: 20px;
     font-weight: 600;
@@ -4418,6 +4448,479 @@
 
   .case-sheet .cs-top { background: linear-gradient(rgba(11, 11, 12, 0.85), rgba(11, 11, 12, 0)); }
   .case-sheet .cs-close:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+
+  /* =========================================================
+     Olona case study (concept project)
+     ========================================================= */
+  .case-sheet [hidden] {
+    display: none !important;
+  }
+
+  /* Every image is there from the start: no fade or slide on scroll */
+  .is-olona .csx-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Hero */
+  .is-olona .csx-hero {
+    background:
+      radial-gradient(90% 55% at 82% 0%, rgba(244, 241, 236, 0.1), transparent 60%),
+      #0B0B0C;
+  }
+
+  .is-olona .csx-eyebrow {
+    color: #8C8C8C;
+  }
+
+  .is-olona .csx-title {
+    font-size: clamp(56px, 17vw, 150px);
+    letter-spacing: 0.02em;
+    color: #F4F1EC;
+    text-shadow: none;
+  }
+
+  .is-olona .csx-tagline {
+    max-width: 44ch;
+    font-family: inherit;
+    font-style: normal;
+    font-size: clamp(16px, 4.3vw, 19px);
+    line-height: 1.5;
+    color: rgba(244, 241, 236, 0.82);
+  }
+
+  .is-olona .csx-hero[data-status="concept"] .csx-status {
+    display: none;
+  }
+
+  .is-olona .csx-peek {
+    display: none;
+  }
+
+  .csx-visit {
+    margin-top: 26px;
+  }
+
+  .csx-note {
+    margin-top: 14px;
+    max-width: 44ch;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #8C8C8C;
+  }
+
+  .olo-art {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin: 34px 0 -44px;
+    padding-bottom: 6%;
+  }
+
+  .olo-browser {
+    border-radius: 12px;
+    border: 1px solid #2A2A2E;
+    background: #141416;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.8);
+  }
+
+  .olo-browser-bar {
+    display: flex;
+    gap: 6px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #2A2A2E;
+    background: #101012;
+  }
+
+  .olo-browser-bar i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3A3A3E;
+  }
+
+  .olo-browser img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .olo-phone {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    width: 33%;
+    border-radius: 22px;
+    border: 4px solid #161618;
+    overflow: hidden;
+    background: #161618;
+    box-shadow:
+      0 30px 60px -10px rgba(0, 0, 0, 0.85),
+      0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+
+  .olo-phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Facts: five of them */
+  .csx-facts.is-five div:nth-child(n+3) {
+    border-bottom: 1px solid #2A2A2E;
+  }
+
+  .csx-facts.is-five div:last-child {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .csx-facts dd a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: #5A5A5E;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Longer copy: body text with one larger line at the end */
+  .csx-lead.csx-long {
+    max-width: 62ch;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: 0;
+    color: #CFC9BE;
+  }
+
+  .csx-long p + p {
+    margin-top: 16px;
+  }
+
+  .csx-long p.is-key {
+    margin-top: 24px;
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: #F2EDE4;
+  }
+
+  .csx-body {
+    margin-top: 16px;
+    max-width: 62ch;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #CFC9BE;
+  }
+
+  /* Media block under The idea */
+  .olo-media-wrap {
+    padding-top: 28px;
+  }
+
+  .olo-media {
+    display: grid;
+    gap: 22px;
+  }
+
+  .olo-fig {
+    margin: 0;
+  }
+
+  .olo-fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid #2A2A2E;
+    background: #141416;
+  }
+
+  .olo-fig figcaption,
+  .olo-clip figcaption,
+  .olo-scroll figcaption {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #BFB7AA;
+  }
+
+  .olo-clips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .olo-clip,
+  .olo-scroll {
+    position: relative;
+    margin: 0;
+  }
+
+  .olo-clip .csx-frame,
+  .olo-scroll .csx-frame {
+    position: relative;
+  }
+
+  .olo-clip video,
+  .olo-scroll video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 390 / 844;
+    background: #161618;
+  }
+
+  .olo-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 52px;
+    height: 52px;
+    display: none;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(11, 11, 12, 0.72);
+    color: #F4F1EC;
+    font-size: 16px;
+  }
+
+  .is-calm .olo-play {
+    display: grid;
+  }
+
+  .is-calm.is-playing .olo-play {
+    display: none;
+  }
+
+  /* Screens */
+  .olo-cap b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #F2EDE4;
+  }
+
+  .olo-cap span {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: #BFB7AA;
+  }
+
+  .olo-sub {
+    margin-top: 34px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8C8C8C;
+  }
+
+  .csx-gallery.is-wide .csx-shot {
+    width: min(86vw, 520px);
+  }
+
+  .olo-site {
+    display: block;
+    border-radius: 12px;
+    border: 1px solid #2A2A2E;
+    background: #141416;
+    overflow: hidden;
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.8);
+  }
+
+  .olo-site img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .olo-line {
+    height: 2px;
+    margin-top: 2px;
+    border-radius: 2px;
+    background: #2A2A2E;
+    overflow: hidden;
+  }
+
+  .olo-line span {
+    display: block;
+    height: 100%;
+    background: #F4F1EC;
+    transform-origin: left center;
+    transform: scaleX(0.2);
+  }
+
+  .olo-scroll {
+    max-width: 250px;
+    margin-top: 40px;
+  }
+
+  /* Design system, result */
+  .olo-brand {
+    margin-top: 22px;
+  }
+
+  .olo-result {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+  }
+
+  .olo-result li {
+    padding: 12px 0 12px 22px;
+    position: relative;
+    border-top: 1px solid #2A2A2E;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #D8D2C7;
+  }
+
+  .olo-result li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 21px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #F4F1EC;
+  }
+
+  .olo-result strong {
+    color: #F4F1EC;
+    font-weight: 600;
+  }
+
+  .is-olona .csx-result {
+    background: #141416;
+    border: 1px solid #2A2A2E;
+  }
+
+  .is-olona .csx-result .csx-num span {
+    color: #8C8C8C;
+  }
+
+  .is-olona .csx-result .csx-num::after {
+    background: #2A2A2E;
+  }
+
+  .is-olona .csx-result #cs-result {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #F4F1EC;
+  }
+
+  /* Desktop */
+  @media (min-width: 960px) {
+    .is-olona .csx-hero {
+      grid-template-columns: 0.85fr 1.3fr;
+    }
+
+    .olo-art {
+      margin: 0;
+      padding-bottom: 8%;
+    }
+
+    .csx-facts.is-five {
+      grid-template-columns: 0.9fr 1.7fr 1fr 1fr 1.5fr;
+    }
+
+    .csx-facts.is-five div,
+    .csx-facts.is-five div:nth-child(2n),
+    .csx-facts.is-five div:nth-child(n+3) {
+      border-right: 1px solid #2A2A2E;
+      border-bottom: 0;
+    }
+
+    .csx-facts.is-five div:last-child {
+      grid-column: auto;
+      border-right: 0;
+    }
+
+    .csx-chapter:has(.csx-lead) .csx-lead.csx-long {
+      max-width: 62ch;
+      margin-top: -4px;
+      font-size: 18px;
+    }
+
+    .csx-chapter:has(.csx-lead) .csx-lead.csx-long p.is-key {
+      font-size: 28px;
+    }
+
+    .olo-media-wrap {
+      padding-top: 56px;
+    }
+
+    .olo-media {
+      grid-template-columns: 1fr 430px;
+      grid-template-areas:
+        "ba clips"
+        "details clips"
+        "board board";
+      gap: 28px 36px;
+      align-items: start;
+    }
+
+    .olo-ba { grid-area: ba; }
+    .olo-details { grid-area: details; }
+    .olo-clips { grid-area: clips; }
+    .olo-board { grid-area: board; }
+
+    .is-olona .csx-hint {
+      display: none;
+    }
+
+    .csx-gallery.is-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 34px 22px;
+      margin: 26px 0 0;
+      padding: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .csx-gallery.is-grid .csx-shot {
+      width: auto;
+    }
+
+    .csx-gallery.is-wide {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px 28px;
+      margin: 20px 0 0;
+      padding: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .csx-gallery.is-wide .csx-shot {
+      width: auto;
+    }
+
+    #cs-line-phone,
+    #cs-line-desk {
+      display: none;
+    }
+
+    .olo-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
 
   @media (min-width: 960px) {
     .case-sheet .cs-actions {
@@ -5192,6 +5695,7 @@
           <p class="eyebrow picker-label" data-intro>Pick your business</p>
           <ul class="trades" id="trades">
             <li><button class="trade" type="button" data-trade="fashion" aria-pressed="true" data-intro>Fashion<span class="trade-sub">Irisimi</span></button></li>
+            <li><button class="trade" type="button" data-trade="house" aria-pressed="false" data-intro>Fashion house<span class="trade-sub">Olona</span></button></li>
             <li><button class="trade" type="button" data-trade="events" aria-pressed="false" data-intro>Events &amp; cakes<span class="trade-sub">Becker's</span></button></li>
             <li><button class="trade" type="button" data-trade="apps" aria-pressed="false" data-intro>Apps<span class="trade-sub">Farmaid</span></button></li>
           </ul>
@@ -5218,6 +5722,7 @@
 
                       <div class="pages">
                         <img class="shot is-on" data-page="fashion" fetchpriority="high" src="images/screen-fashion.webp" data-shot="fashion" alt="" decoding="async">
+                        <img class="shot" data-page="house" src="images/olona/olona-01-home-phone.webp" data-shot="house" alt="" decoding="async">
                         <img class="shot" data-page="events" src="images/screen-events.webp" data-shot="events" alt="" decoding="async">
                         <div class="shot shot-app" data-page="apps">
                           <img src="images/screen-apps.webp" data-shot="apps" alt="" decoding="async">
@@ -5261,7 +5766,22 @@
 
     <ul class="cases">
       <li>
-        <button class="case feature" type="button" data-case="irisimi" style="--c1: #D33A4B; --c2: #4A0F18;">
+        <button class="case feature" type="button" data-case="olona" style="--c1: #3A3A3D; --c2: #0B0B0C;">
+          <span class="case-preview">
+            <span class="case-badge">Concept project</span>
+            <span class="peek"><img src="images/olona/olona-01-home-phone.webp" data-shot="house" alt="" decoding="async"></span>
+          </span>
+          <span class="case-body">
+            <span>
+              <span class="case-title">Olona</span>
+              <span class="case-meta">A concept fashion house site that goes from pattern to colour.</span>
+              <span class="case-tags">Concept · Brand identity · Website · Booking and tracking</span>
+            </span>
+          </span>
+        </button>
+      </li>
+      <li>
+        <button class="case row" type="button" data-case="irisimi" style="--c1: #D33A4B; --c2: #4A0F18;">
           <span class="case-preview">
             <span class="peek"><img src="images/screen-fashion.webp" data-shot="fashion" alt="" decoding="async"></span>
           </span>
@@ -5656,33 +6176,64 @@
           <h3 class="csx-title" id="cs-title" data-cs-fade>Irisimi</h3>
           <p class="csx-tagline" id="cs-tagline" data-cs-fade></p>
           <p class="csx-status" data-cs-fade><span class="csx-dot" aria-hidden="true"></span><span id="cs-status"></span></p>
+          <div class="csx-visit" data-olo data-cs-fade hidden>
+            <a class="btn btn-solid" id="cs-hero-link" href="#" target="_blank" rel="noopener">Visit the live site</a>
+            <p class="csx-note" id="cs-note"></p>
+          </div>
         </div>
         <span class="peek csx-peek"><img id="cs-shot" alt="" decoding="async"></span>
+        <div class="olo-art" data-olo hidden>
+          <div class="olo-browser">
+            <span class="olo-browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <img id="cs-art-desktop" alt="" width="1440" height="900" decoding="async">
+          </div>
+          <span class="olo-phone"><img id="cs-art-phone" alt="" width="780" height="1688" decoding="async"></span>
+        </div>
       </header>
 
-      <dl class="csx-facts" data-cs-fade>
-        <div><dt>Client</dt><dd id="cs-client"></dd></div>
-        <div><dt>Where</dt><dd id="cs-where"></dd></div>
-        <div><dt>Timeline</dt><dd id="cs-time"></dd></div>
-        <div><dt>My role</dt><dd id="cs-role"></dd></div>
-      </dl>
+      <dl class="csx-facts" id="cs-facts" data-cs-fade></dl>
 
       <section class="csx-chapter csx-reveal">
-        <p class="csx-num">01 <span>The challenge</span></p>
-        <p class="csx-lead" id="cs-brief"></p>
+        <p class="csx-num">01 <span id="cs-l-brief">The challenge</span></p>
+        <div class="csx-lead" id="cs-brief"></div>
       </section>
 
       <section class="csx-chapter csx-reveal">
-        <p class="csx-num">02 <span>The idea</span></p>
-        <p class="csx-lead" id="cs-idea"></p>
+        <p class="csx-num">02 <span id="cs-l-idea">The idea</span></p>
+        <div class="csx-lead" id="cs-idea"></div>
+      </section>
+
+      <section class="csx-chapter csx-reveal olo-media-wrap" data-olo hidden>
+        <div class="olo-media">
+          <figure class="olo-fig olo-ba">
+            <img id="cs-m-before" alt="" width="1770" height="810" loading="lazy" decoding="async">
+            <figcaption id="cs-m-before-cap"></figcaption>
+          </figure>
+          <figure class="olo-fig olo-details">
+            <img id="cs-m-details" alt="" width="2400" height="341" loading="lazy" decoding="async">
+            <figcaption id="cs-m-details-cap"></figcaption>
+          </figure>
+          <div class="olo-clips" id="cs-clips"></div>
+          <figure class="olo-fig olo-board">
+            <img id="cs-m-board" alt="" width="2400" height="1132" loading="lazy" decoding="async">
+            <figcaption id="cs-m-board-cap"></figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="csx-gallery-wrap csx-reveal">
         <div class="csx-row-head">
-          <p class="csx-num">03 <span>Inside the site</span></p>
+          <p class="csx-num">03 <span id="cs-l-gallery">Inside the site</span></p>
           <p class="csx-hint">Swipe →</p>
         </div>
         <div class="csx-gallery" id="cs-gallery" tabindex="0" aria-label="Screens from the project"></div>
+        <div class="olo-line" id="cs-line-phone" data-olo hidden aria-hidden="true"><span></span></div>
+
+        <p class="olo-sub" data-olo hidden>On desktop</p>
+        <div class="csx-gallery is-wide" id="cs-gallery-desk" data-olo hidden tabindex="0" aria-label="Desktop screens from the project"></div>
+        <div class="olo-line" id="cs-line-desk" data-olo hidden aria-hidden="true"><span></span></div>
+
+        <figure class="olo-scroll" id="cs-scroll-clip" data-olo hidden></figure>
       </section>
 
       <section class="csx-chapter csx-reveal">
@@ -5692,16 +6243,21 @@
 
       <section class="csx-chapter csx-reveal" id="cs-system-block">
         <p class="csx-num">05 <span>Design system</span></p>
+        <p class="csx-body" id="cs-system-text" data-olo hidden></p>
+        <figure class="olo-fig olo-brand" id="cs-system-fig" data-olo hidden>
+          <img id="cs-system-img" alt="" width="2400" height="1640" loading="lazy" decoding="async">
+        </figure>
         <ul class="csx-swatches" id="cs-palette"></ul>
         <ul class="csx-fonts" id="cs-fonts"></ul>
       </section>
 
       <section class="csx-goal csx-reveal">
-        <p class="csx-num">06 <span>Built to</span></p>
+        <p class="csx-num">06 <span id="cs-l-goal">Built to</span></p>
         <blockquote id="cs-goal"></blockquote>
         <div class="csx-result" id="cs-result-block" hidden>
           <p class="csx-num"><span>The result</span></p>
           <p id="cs-result"></p>
+          <ul class="olo-result" id="cs-result-list" data-olo hidden></ul>
         </div>
       </section>
 
@@ -5728,6 +6284,7 @@
   /* Screens of each site (REPLACE with real screenshots as each site goes live) */
   const SHOTS = {
     fashion: "images/screen-fashion.webp",
+    house: "images/olona/olona-01-home-phone.webp",
     events: "images/screen-events.webp",
     apps: "images/screen-apps.webp"
   };
@@ -5735,7 +6292,7 @@
   document.querySelectorAll("[data-shot]").forEach((img) => {
     img.src = SHOTS[img.dataset.shot];
     if (!img.alt) {
-      img.alt = { fashion: "Irisimi website on a phone", events: "Becker's Events & Pastries website on a phone", apps: "Farmaid app on a phone" }[img.dataset.shot] || "";
+      img.alt = { fashion: "Irisimi website on a phone", house: "Olona home screen on a phone: a woman in a black lace gown with tailor's measurement lines drawn over it, under the headline Made on you.", events: "Becker's Events & Pastries website on a phone", apps: "Farmaid app on a phone" }[img.dataset.shot] || "";
     }
   });
 </script>
@@ -5756,6 +6313,10 @@
       glow: "#E0915A",
       label: "Showing a fashion website, Irisimi."
     },
+    house: {
+      glow: "#BDB8AE",
+      label: "Showing a fashion house website, Olona, a concept project."
+    },
     events: {
       glow: "#F83C9A",
       label: "Showing an events and cakes website, Becker's."
@@ -5766,7 +6327,7 @@
     }
   };
 
-  const ORDER = ["fashion", "events", "apps"];
+  const ORDER = ["fashion", "house", "events", "apps"];
 
   /* ---------- Links ---------- */
   document.querySelectorAll("[data-wa]").forEach((link) => {
@@ -6272,6 +6833,112 @@
   // result: a real outcome once the site has run for a while, for example
   // "Orders by WhatsApp doubled in the first month". Empty = the block stays hidden.
   const CASES = {
+    olona: {
+      name: "OLONA",
+      eyebrow: "Concept project · Fashion house",
+      tagline: "Made on you. A name, a brand and a website for a made-to-measure fashion house, built around one idea: every dress starts as a pattern.",
+      client: "",
+      where: "",
+      time: "About three weeks, December 2026",
+      role: "",
+      type: "Concept project",
+      shot: "house",
+      colors: ["#6F6F73", "#0B0B0C"],
+      status: "concept",
+      url: "https://sunchild-org.github.io/olona/",
+      visitLabel: "Visit the live site ↗",
+      brief: "",
+      idea: "",
+      goal: "A site a fashion house could launch once the real content goes in: every section filled, every flow working.",
+      result: "As a concept, it has no sales figures to show. This is what it does have:",
+      screens: [],
+      features: [
+        { t: "Opening film", d: "Four looks play in turn. Measurement lines are drawn over each dress before it fills with colour. It loops, and pauses when off screen." },
+        { t: "Collections and look viewer", d: "Four collections, sixteen looks. A full-screen viewer: swipe through, double-tap to save a look, hold to look closer." },
+        { t: "Prices", d: "Starting prices for each occasion as swing tickets, with how far ahead to book." },
+        { t: "Booking in four steps", d: "Occasion, date and place, budget and details, then a review. A date check says honestly when a date is too close. It ends in a ready-written WhatsApp message with a reference number." },
+        { t: "Track my dress", d: "A page for every order: the stage, the next fitting with add to calendar, payments, locked measurements, studio updates, and the days left." },
+        { t: "Studio desk", d: "The owner's side, behind a PIN: today's fittings, payments to confirm, and orders running tight, flagged when the days left are fewer than the work needs. What she writes here shows on the client's page." },
+        { t: "Unstitch header", d: "As you scroll, the letters of the logo come apart into pattern lines and are pulled into the gown O, which settles in the header." },
+        { t: "The hidden story", d: "Six chapters of drawings, drawn twice: tall pages for phone and wide sheets for desktop." }
+      ],
+      palette: [],
+      fonts: [],
+      built: ["HTML", "CSS", "JavaScript", "SVG", "Python (the pattern drawings)", "Playwright (testing)", "GitHub Pages"],
+      rich: {
+        note: "Olona is a fictional fashion house made for this portfolio. The photos are free stock, and the prices and orders are samples.",
+        heroDesktop: { src: "olona-02-home-desktop.webp", alt: "Olona home page on desktop: the logo and headline Made on you beside a black lace gown marked with tailor's lines." },
+        heroPhone: { src: "olona-01-home-phone.webp", alt: "Olona home screen on a phone: a woman in a black lace gown with tailor's measurement lines drawn over it, under the headline Made on you." },
+        labels: { brief: "The challenge", idea: "The idea: From pattern to colour", gallery: "Screens", goal: "Goal and result" },
+        facts: [
+          ["Type", "Concept project, sample content"],
+          ["Scope", "Name, logo, brand, website, booking, order tracking, studio tools"],
+          ["Timeline", "About three weeks, December 2026"],
+          ["Designed for", "Phone first, then desktop"],
+          ["Live", "https://sunchild-org.github.io/olona/"]
+        ],
+        brief: [
+          "A made-to-measure fashion house sells something a phone can't show: the fit. Most of their sites are a gallery and a WhatsApp button, so clients still ask the same things in messages. How much? How long? Can you ship to me? Where is my dress?",
+          "A bride abroad is booking a dress she has never touched, from a studio she has never visited. She needs to trust the craft before she pays a deposit.",
+          "The brief I set myself: make the craft visible, answer the money and time questions before they're asked, and give every client a page that shows where her dress is."
+        ],
+        idea: [
+          "Every Olona dress starts as a paper pattern drafted on one body, and only then becomes cloth and colour. The site works the same way. In the opening film, a tailor's lines are drawn over each dress before it fills with colour. The collection photos start grey and turn to colour as you reach them.",
+          "The pattern never leaves. Behind each section sits a tailor's drawing, almost invisible. Move a finger or the cursor over it and a soft light brings it up. Together the drawings tell one order from start to finish: a bride in London, order OL-3108, a tulle ball gown, in six chapters over 62 days. A curious visitor finds a story. Everyone else loses nothing.",
+          "The name follows the idea. Olona comes from the Yoruba aṣọ olónà, cloth with patterns."
+        ],
+        media: {
+          before: { src: "olona-05-drawings-before-after.webp", cap: "The same section scrolling past, and under a finger.", alt: "The same section twice: the drawing behind it is faint while scrolling, and an envelope labelled client A. appears under a finger." },
+          details: { src: "olona-06-drawings-details.webp", cap: "Details from the story: the brief, her numbers, the day, the fitting.", alt: "Close-ups of the hidden drawings: an envelope for client A., her measurements, the 14th circled, and a fitting checklist." },
+          board: { src: "olona-04-story-six-chapters.webp", cap: "The six chapters, one behind each section.", alt: "Six line drawings telling one order: the brief, the costing, approved, the cut, the fitting and delivered." },
+          clips: [
+            { file: "olona-clip-hero-film", title: "The opening film", label: "The Olona opening film: tailor's lines are drawn over each gown before it fills with colour." },
+            { file: "olona-clip-finger-reveal", title: "A finger finds the story", label: "A finger moving over a section lights up the hidden drawings of the client's order." }
+          ],
+          scrollClip: { file: "olona-clip-scroll", title: "Scrolling the site", label: "Scrolling down the Olona site on a phone, from The Making to the prices." }
+        },
+        phoneScreens: [
+          ["olona-01-home-phone.webp", "Home", "The opening film: tailor's lines drawn over each look.", "Olona home screen on a phone: a woman in a black lace gown with tailor's measurement lines drawn over it, under the headline Made on you."],
+          ["olona-07-collections-phone.webp", "Collections", "Four collections, sixteen looks.", "The collections section on a phone, with the Ivory, Cut Once bridal collection card."],
+          ["olona-08-look-viewer-phone.webp", "Look viewer", "Swipe, double-tap to save, hold to look closer.", "The look viewer on a phone showing a striped two-piece with a Make this for me button."],
+          ["olona-10-making-phone.webp", "The Making", "From first message to the day, in five steps.", "The Making on a phone: a timeline from Tell us the plan to You approve it, with line drawings."],
+          ["olona-12-prices-phone.webp", "Prices", "Starting prices as swing tickets, with lead times.", "Starting prices on a phone, shown as swing tickets for Bridal, Red carpet and Birthday."],
+          ["olona-14-studio-phone.webp", "The studio", "A Lagos workroom, and how a visit works.", "The studio section on a phone: a workroom with a dress form and pinned sketches, under the heading A Lagos house for dresses."],
+          ["olona-15-studio-visit-card-phone.webp", "Visit card", "Where, when, and what to bring.", "The studio visit card on a phone: where, when and what to bring, with a Book a visit button."],
+          ["olona-17-track-phone.webp", "Track my dress", "One reference opens the client's page.", "Track my dress on a phone: a reference field and an Open my page button."],
+          ["olona-18-tracking-order-phone.webp", "The dress page", "The gown drawing fills as the work moves on.", "A client's dress page for order OL-3108: a gown drawing filling in, the stage Being finished, and 62 days to her day."],
+          ["olona-19-tracking-stages-phone.webp", "Stages", "Next fitting, payments, measurements, updates.", "The dress page stages: next fitting, payment progress, locked measurements and the approved design."],
+          ["olona-21-booking-date-phone.webp", "Booking", "An honest date check before anything is sent.", "Booking step 2 on a phone: a calendar with the 15th picked and a note that eight weeks is tight."],
+          ["olona-22-booking-sent-phone.webp", "Booking sent", "A ready-written WhatsApp message with a reference.", "The end of booking: the gown O mark and the message Over to WhatsApp, with a reference number."],
+          ["olona-24-studio-desk-phone.webp", "Studio desk", "The owner's side: today at the studio.", "The studio desk on a phone: Today at the studio, with fittings, payments to confirm and orders running tight."],
+          ["olona-25-studio-desk-order-phone.webp", "An order", "Stage and note, shown on the client's page.", "An order in the studio desk: the stage set to Cutting, a note for the client and the fitting time."],
+          ["olona-27-menu-phone.webp", "Menu", "The whole dress laid out on one cloth.", "The menu on a phone: large section names over a faint cutting layout."],
+          ["olona-28-footer-phone.webp", "Footer", "The story ends: delivered, for the 14th.", "The footer on a phone with the large Olona logo, and a faint gift box tagged for the 14th."]
+        ],
+        deskScreens: [
+          ["olona-02-home-desktop.webp", "Home, desktop", "Olona home page on desktop: the logo and headline Made on you beside a black lace gown marked with tailor's lines."],
+          ["olona-09-collections-desktop.webp", "Collections, desktop", "Four collection cards on desktop: Ivory, Cut Once; The Print Room; Late Light; Black Thread."],
+          ["olona-13-prices-desktop.webp", "Prices, desktop", "Starting prices on desktop: four swing tickets beside the heading Priced from the pattern up."],
+          ["olona-16-studio-desktop.webp", "Studio, desktop", "The studio section on desktop: the workroom photo beside the visit card."],
+          ["olona-20-tracking-order-desktop.webp", "Dress page, desktop", "A client's dress page on desktop with the gown drawing and the current stage."],
+          ["olona-23-booking-desktop.webp", "Booking, desktop", "The booking panel on desktop, open over the home page at the date step."],
+          ["olona-26-studio-desk-desktop.webp", "Studio desk, desktop", "The studio desk on desktop: four counts, payments to confirm, fittings this week and orders running tight."],
+          ["olona-11-making-desktop.webp", "The Making, desktop", "The Making on desktop: the heading on the left and the timeline of steps with drawings on the right."]
+        ],
+        system: {
+          text: "Black and paper, like a cutting table. Headings are set in a tall, condensed face, with one italic serif word in each for the human voice. Pattern labels are set in a mono face. In the logo, the first O is solid cloth with a gown cut out of it: the finished garment leads the word and the pattern-thin letters follow.",
+          src: "olona-03-brand-board.webp",
+          alt: "Olona brand board: the logo on paper and on black, the gown-cut-out O mark, four typefaces and four colours."
+        },
+        results: [
+          ["Phone first", ": designed on a 390 px screen, then checked at 360, 390, 412 and 1440 px."],
+          ["Six automated browser tests", " run after every change: the film, booking, tracking, the studio desk, colour, and nothing left hidden on scroll."],
+          ["One self-contained file", ". Fonts, photos and drawings are all inside it, with nothing outside to break."],
+          ["Made for everyone", ": reduced motion is respected, controls are labelled for screen readers, and tap targets are at least 44 px."],
+          ["Ready for real content", ": swap in the photos, prices and studio details, then connect a database for live orders."]
+        ]
+      }
+    },
     irisimi: {
       name: "Irisimi",
       eyebrow: "Featured case study · Dress studio",
@@ -6455,7 +7122,7 @@
     document.querySelector("#contact .final-eyebrow").textContent = "07 — Start";
   }
 
-  const CASE_ORDER = ["irisimi", "beckers", "farmaid"];
+  const CASE_ORDER = ["olona", "irisimi", "beckers", "farmaid"];
 
   /* =========================================================
      Header: gains a background after scrolling
@@ -6658,6 +7325,254 @@
     return SHOTS[key] || CS_SHOTS[key] || "";
   }
 
+  /* ---------- Longer case studies (Olona): extra blocks ---------- */
+  const OLO_IMAGES = "images/olona/";
+  const OLO_CLIPS = "images/olona/clips/";
+
+  function makeEl(tag, className, text) {
+    const node = document.createElement(tag);
+
+    if (className) {
+      node.className = className;
+    }
+
+    if (text) {
+      node.textContent = text;
+    }
+
+    return node;
+  }
+
+  function fillFacts(c) {
+    const facts = c.rich ? c.rich.facts : [
+      ["Client", c.client],
+      ["Where", c.where],
+      ["Timeline", c.time],
+      ["My role", c.role]
+    ];
+    const list = document.getElementById("cs-facts");
+
+    list.innerHTML = "";
+    list.classList.toggle("is-five", facts.length === 5);
+
+    facts.forEach(([label, value]) => {
+      const wrap = document.createElement("div");
+      const dd = document.createElement("dd");
+
+      if (/^https?:\/\//.test(value)) {
+        const link = makeEl("a", "", value);
+        link.href = value;
+        link.target = "_blank";
+        link.rel = "noopener";
+        dd.appendChild(link);
+      } else {
+        dd.textContent = value;
+      }
+
+      wrap.append(makeEl("dt", "", label), dd);
+      list.appendChild(wrap);
+    });
+  }
+
+  // A string stays a single lead line; a list becomes paragraphs, the last one larger
+  function fillCopy(id, source) {
+    const box = document.getElementById(id);
+    const many = Array.isArray(source);
+
+    box.innerHTML = "";
+    box.classList.toggle("csx-long", many);
+
+    if (!many) {
+      box.textContent = source || "";
+      return;
+    }
+
+    source.forEach((text, i) => {
+      box.appendChild(makeEl("p", i === source.length - 1 ? "is-key" : "", text));
+    });
+  }
+
+  function setLabel(id, text) {
+    document.getElementById(id).textContent = text;
+  }
+
+  function makeImage(src, alt, width, height) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt;
+    img.width = width;
+    img.height = height;
+    img.loading = "lazy";
+    img.decoding = "async";
+    return img;
+  }
+
+  function makeClip(clip, withCaption) {
+    const fig = makeEl("figure", "olo-clip");
+    const frame = makeEl("span", "csx-frame");
+    const video = document.createElement("video");
+    const play = makeEl("button", "olo-play", "▶");
+
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.poster = OLO_CLIPS + clip.file + "-poster.jpg";
+    video.src = OLO_CLIPS + clip.file + ".mp4";
+    video.setAttribute("aria-label", clip.label);
+    video.width = 390;
+    video.height = 844;
+
+    play.type = "button";
+    play.setAttribute("aria-label", "Play clip: " + clip.title);
+    play.addEventListener("click", () => {
+      video.paused ? video.play().catch(() => {}) : video.pause();
+    });
+    video.addEventListener("play", () => fig.classList.add("is-playing"));
+    video.addEventListener("pause", () => fig.classList.remove("is-playing"));
+
+    frame.append(video, play);
+    fig.appendChild(frame);
+
+    if (withCaption !== false) {
+      fig.appendChild(makeEl("figcaption", "", clip.label));
+    }
+
+    cloVideos.push(video);
+
+    if (cloWatcher) {
+      cloWatcher.observe(video);
+    }
+
+    return fig;
+  }
+
+  function shotFigure(title, text, number, picture, wide) {
+    const fig = makeEl("figure", "csx-shot");
+    const frame = makeEl("span", wide ? "olo-site" : "csx-frame");
+    const cap = makeEl("figcaption", "olo-cap");
+
+    frame.appendChild(picture);
+    cap.appendChild(makeEl("b", "", number ? number + " · " + title : title));
+
+    if (text) {
+      cap.appendChild(makeEl("span", "", text));
+    }
+
+    fig.append(frame, cap);
+    return fig;
+  }
+
+  function bindLine(scroller, line) {
+    if (scroller.dataset.lineBound) {
+      return;
+    }
+
+    scroller.dataset.lineBound = "1";
+
+    const update = () => {
+      const bar = line.firstElementChild;
+      const total = scroller.scrollWidth || 1;
+      bar.style.transform = "scaleX(" + Math.min(1, (scroller.scrollLeft + scroller.clientWidth) / total) + ")";
+    };
+
+    scroller.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  function fillRich(c) {
+    const r = c.rich;
+    const on = !!r;
+    const heroLink = document.getElementById("cs-hero-link");
+
+    panel.classList.toggle("is-olona", on);
+    panel.querySelectorAll("[data-olo]").forEach((node) => {
+      node.hidden = !on;
+    });
+
+    // Stop any clips from an earlier visit; the Olona ones are rebuilt below
+    cloVideos.forEach((video) => {
+      video.pause();
+    });
+    document.getElementById("cs-clips").innerHTML = "";
+    document.getElementById("cs-scroll-clip").innerHTML = "";
+    cloVideos.length = 0;
+
+    if (!on) {
+      document.getElementById("cs-gallery-desk").innerHTML = "";
+      return;
+    }
+
+    // Hero
+    document.getElementById("cs-note").textContent = r.note;
+    heroLink.href = c.url;
+
+    const heroDesktop = document.getElementById("cs-art-desktop");
+    const heroPhone = document.getElementById("cs-art-phone");
+    heroDesktop.src = OLO_IMAGES + r.heroDesktop.src;
+    heroDesktop.alt = r.heroDesktop.alt;
+    heroPhone.src = OLO_IMAGES + r.heroPhone.src;
+    heroPhone.alt = r.heroPhone.alt;
+
+    // Idea: pictures and clips
+    const m = r.media;
+    [["before", "cs-m-before"], ["details", "cs-m-details"], ["board", "cs-m-board"]].forEach(([key, id]) => {
+      const img = document.getElementById(id);
+      img.src = OLO_IMAGES + m[key].src;
+      img.alt = m[key].alt;
+      document.getElementById(id + "-cap").textContent = m[key].cap;
+    });
+
+    const clipBox = document.getElementById("cs-clips");
+    m.clips.forEach((clip) => {
+      clipBox.appendChild(makeClip(clip));
+    });
+
+    // Screens
+    const phones = document.getElementById("cs-gallery");
+    phones.classList.add("is-grid");
+    phones.innerHTML = "";
+    r.phoneScreens.forEach(([file, title, text, alt], i) => {
+      const picture = makeImage(OLO_IMAGES + file, alt, 780, 1688);
+      phones.appendChild(shotFigure(title, text, String(i + 1).padStart(2, "0"), picture, false));
+    });
+    phones.scrollLeft = 0;
+
+    const desk = document.getElementById("cs-gallery-desk");
+    desk.innerHTML = "";
+    r.deskScreens.forEach(([file, title, alt]) => {
+      const picture = makeImage(OLO_IMAGES + file, alt, 1440, 900);
+      desk.appendChild(shotFigure(title, "", "", picture, true));
+    });
+    desk.scrollLeft = 0;
+
+    bindLine(phones, document.getElementById("cs-line-phone"));
+    bindLine(desk, document.getElementById("cs-line-desk"));
+
+    document.getElementById("cs-scroll-clip").appendChild(makeClip(m.scrollClip));
+
+    // Design system
+    document.getElementById("cs-system-text").textContent = r.system.text;
+    const brand = document.getElementById("cs-system-img");
+    brand.src = OLO_IMAGES + r.system.src;
+    brand.alt = r.system.alt;
+
+    // Result list
+    const results = document.getElementById("cs-result-list");
+    results.innerHTML = "";
+    r.results.forEach(([lead, rest]) => {
+      const li = document.createElement("li");
+      li.append(makeEl("strong", "", lead), rest);
+      results.appendChild(li);
+    });
+
+    // Calm motion: show the poster and a play button instead of autoplaying
+    panel.querySelectorAll(".olo-clip").forEach((fig) => {
+      fig.classList.toggle("is-calm", isCalm());
+    });
+  }
+
   function fillCase(id) {
     const c = CASES[id];
     const visit = document.getElementById("cs-visit");
@@ -6675,24 +7590,28 @@
     set("cs-eyebrow", c.eyebrow);
     set("cs-title", c.name);
     set("cs-tagline", c.tagline);
-    set("cs-client", c.client);
-    set("cs-where", c.where);
-    set("cs-time", c.time);
-    set("cs-role", c.role);
-    set("cs-brief", c.brief);
-    set("cs-idea", c.idea);
+    fillFacts(c);
+    fillCopy("cs-brief", c.rich ? c.rich.brief : c.brief);
+    fillCopy("cs-idea", c.rich ? c.rich.idea : c.idea);
+
+    const labels = c.rich ? c.rich.labels : {};
+    setLabel("cs-l-brief", labels.brief || "The challenge");
+    setLabel("cs-l-idea", labels.idea || "The idea");
+    setLabel("cs-l-gallery", labels.gallery || "Inside the site");
+    setLabel("cs-l-goal", labels.goal || "Built to");
     set("cs-goal", c.goal);
     set("cs-result", c.result);
     set("cs-next-name", CASES[nextId].name);
-    set("cs-status", c.status === "live" ? "Live now" : "Launching soon");
+    set("cs-status", c.status === "live" ? "Live now" : c.status === "concept" ? "Concept project" : "Launching soon");
     document.getElementById("cs-hero").dataset.status = c.status;
     document.getElementById("cs-result-block").hidden = !c.result;
+    document.getElementById("cs-gallery").classList.remove("is-grid");
     set("cs-count", String(index).padStart(2, "0") + " / " + String(CASE_ORDER.length).padStart(2, "0"));
 
     // Screens
     const gallery = document.getElementById("cs-gallery");
     gallery.innerHTML = "";
-    (c.screens || []).forEach((s) => {
+    (c.rich ? [] : (c.screens || [])).forEach((s) => {
       const fig = document.createElement("figure");
       fig.className = s.detail ? "csx-shot is-detail" : "csx-shot";
       const frame = document.createElement("span");
@@ -6747,7 +7666,7 @@
       li.append(name, use);
       fonts.appendChild(li);
     });
-    document.getElementById("cs-system-block").hidden = !(c.palette || []).length;
+    document.getElementById("cs-system-block").hidden = !((c.palette || []).length || c.rich);
 
     // Tools
     const list = document.getElementById("cs-built");
@@ -6758,15 +7677,17 @@
       list.appendChild(li);
     });
 
-    if (c.status === "live" && c.url) {
+    if ((c.status === "live" || c.status === "concept") && c.url) {
       visit.href = c.url;
-      visit.textContent = "Visit the site ↗";
+      visit.textContent = c.visitLabel || "Visit the site ↗";
       visit.removeAttribute("aria-disabled");
     } else {
       visit.removeAttribute("href");
       visit.textContent = "Launching soon";
       visit.setAttribute("aria-disabled", "true");
     }
+
+    fillRich(c);
 
     csScroll.scrollTop = 0;
     csScroll.querySelectorAll(".csx-reveal").forEach((el) => el.classList.remove("is-in"));
@@ -6792,6 +7713,24 @@
           }
         });
       }, { root: csScroll, threshold: 0.12 })
+    : null;
+
+  // Olona clips: play only while on screen and the sheet is open
+  const cloVideos = [];
+
+  const cloWatcher = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          const canPlay = entry.isIntersecting && sheet.classList.contains("is-open") && !isCalm();
+
+          if (canPlay) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { root: csScroll, threshold: 0.25 })
     : null;
 
   csScroll.querySelectorAll(".csx-reveal").forEach((el) => {
@@ -6894,6 +7833,7 @@
       sheet.classList.remove("is-open");
       lockScroll(false);
       openCase = null;
+      cloVideos.forEach((video) => video.pause());
 
       if (window.gsap) {
         gsap.set([panel, backdrop], { clearProps: "all" });
