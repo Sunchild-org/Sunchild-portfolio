@@ -4981,6 +4981,16 @@
     .olo-clips { grid-area: clips; }
     .olo-board { grid-area: board; }
 
+    .olo-media.is-short {
+      grid-template-columns: 1fr 300px;
+      grid-template-areas: "board clips";
+      align-items: center;
+    }
+
+    .olo-media.is-short .olo-clips {
+      grid-template-columns: 1fr;
+    }
+
     .is-rich .csx-hint {
       display: none;
     }
@@ -6438,7 +6448,7 @@
       </section>
 
       <section class="csx-chapter csx-reveal olo-media-wrap" data-olo hidden>
-        <div class="olo-media">
+        <div class="olo-media" id="cs-media">
           <figure class="olo-fig olo-ba" id="cs-m-before-fig">
             <img id="cs-m-before" alt="" width="1770" height="810" loading="lazy" decoding="async">
             <figcaption id="cs-m-before-cap"></figcaption>
@@ -6453,6 +6463,7 @@
             <figcaption id="cs-m-board-cap"></figcaption>
           </figure>
         </div>
+        <button class="olo-more" id="cs-more-media" type="button" data-olo hidden aria-expanded="false"></button>
       </section>
 
       <section class="csx-gallery-wrap csx-reveal">
@@ -7104,14 +7115,14 @@
       result: "As a concept, it has no sales figures to show. This is what it does have:",
       screens: [],
       features: [
-        { t: "Opening film", d: "Four looks play in turn. Measurement lines are drawn over each dress before it fills with colour. It loops, and pauses when off screen." },
-        { t: "Collections and look viewer", d: "Four collections, sixteen looks. A full-screen viewer: swipe through, double-tap to save a look, hold to look closer." },
-        { t: "Prices", d: "Starting prices for each occasion as swing tickets, with how far ahead to book." },
-        { t: "Booking in four steps", d: "Occasion, date and place, budget and details, then a review. A date check says honestly when a date is too close. It ends in a ready-written WhatsApp message with a reference number." },
-        { t: "Track my dress", d: "A page for every order: the stage, the next fitting with add to calendar, payments, locked measurements, studio updates, and the days left." },
-        { t: "Studio desk", d: "The owner's side, behind a PIN: today's fittings, payments to confirm, and orders running tight, flagged when the days left are fewer than the work needs. What she writes here shows on the client's page." },
-        { t: "Unstitch header", d: "As you scroll, the letters of the logo come apart into pattern lines and are pulled into the gown O, which settles in the header." },
-        { t: "The hidden story", d: "Six chapters of drawings, drawn twice: tall pages for phone and wide sheets for desktop." }
+        { t: "Opening film", d: "Four looks play in turn. Tailor's lines are drawn over each dress before it fills with colour." },
+        { t: "Collections and look viewer", d: "Four collections, sixteen looks, in a full-screen viewer: swipe, double-tap to save, hold to look closer." },
+        { t: "Prices", d: "Starting prices as swing tickets, with how far ahead to book." },
+        { t: "Booking in four steps", d: "Occasion, date, budget, review. An honest date check, then a ready-written WhatsApp message with a reference number." },
+        { t: "Track my dress", d: "A page for every order: the stage, next fitting, payments, measurements and the days left." },
+        { t: "Studio desk", d: "The owner's side, behind a PIN: today's fittings, payments to confirm and orders running tight. What she writes shows on the client's page." },
+        { t: "Unstitch header", d: "Scrolling pulls the logo's letters apart into pattern lines, which settle into the gown O in the header." },
+        { t: "The hidden story", d: "Six chapters of drawings, drawn twice: tall pages for phone, wide sheets for desktop." }
       ],
       palette: [],
       fonts: [],
@@ -7130,16 +7141,16 @@
           ["Live", "https://sunchild-org.github.io/olona/"]
         ],
         brief: [
-          "A made-to-measure fashion house sells something a phone can't show: the fit. Most of their sites are a gallery and a WhatsApp button, so clients still ask the same things in messages. How much? How long? Can you ship to me? Where is my dress?",
-          "A bride abroad is booking a dress she has never touched, from a studio she has never visited. She needs to trust the craft before she pays a deposit.",
+          "A made-to-measure fashion house sells something a phone can't show: the fit. Most of their sites are a gallery and a WhatsApp button, so a bride booking from abroad still has to ask in messages. How much? How long? Where is my dress?",
           "The brief I set myself: make the craft visible, answer the money and time questions before they're asked, and give every client a page that shows where her dress is."
         ],
         idea: [
-          "Every Olona dress starts as a paper pattern drafted on one body, and only then becomes cloth and colour. The site works the same way. In the opening film, a tailor's lines are drawn over each dress before it fills with colour. The collection photos start grey and turn to colour as you reach them.",
-          "The pattern never leaves. Behind each section sits a tailor's drawing, almost invisible. Move a finger or the cursor over it and a soft light brings it up. Together the drawings tell one order from start to finish: a bride in London, order OL-3108, a tulle ball gown, in six chapters over 62 days. A curious visitor finds a story. Everyone else loses nothing.",
-          "The name follows the idea. Olona comes from the Yoruba aṣọ olónà, cloth with patterns."
+          "Every Olona dress starts as a paper pattern and only then becomes cloth and colour, and the site works the same way. In the opening film, tailor's lines are drawn over each dress before it fills with colour. The collection photos start grey and turn to colour as you reach them.",
+          "Behind each section sits a faint tailor's drawing that lights up under a finger or cursor. Together they tell one order from start to finish, in six chapters. Visitors who never find them lose nothing.",
+          "The name follows the idea: Olona comes from the Yoruba aṣọ olónà, cloth with patterns."
         ],
         media: {
+          foldMore: true,
           before: { src: "olona-05-drawings-before-after.webp", cap: "The same section scrolling past, and under a finger.", alt: "The same section twice: the drawing behind it is faint while scrolling, and an envelope labelled client A. appears under a finger." },
           details: { src: "olona-06-drawings-details.webp", cap: "Details from the story: the brief, her numbers, the day, the fitting.", alt: "Close-ups of the hidden drawings: an envelope for client A., her measurements, the 14th circled, and a fitting checklist." },
           board: { src: "olona-04-story-six-chapters.webp", cap: "The six chapters, one behind each section.", alt: "Six line drawings telling one order: the brief, the costing, approved, the cut, the fitting and delivered." },
@@ -7153,14 +7164,14 @@
           ["olona-01-home-phone.webp", "Home", "The opening film: tailor's lines drawn over each look.", "Olona home screen on a phone: a woman in a black lace gown with tailor's measurement lines drawn over it, under the headline Made on you."],
           ["olona-07-collections-phone.webp", "Collections", "Four collections, sixteen looks.", "The collections section on a phone, with the Ivory, Cut Once bridal collection card."],
           ["olona-08-look-viewer-phone.webp", "Look viewer", "Swipe, double-tap to save, hold to look closer.", "The look viewer on a phone showing a striped two-piece with a Make this for me button."],
-          ["olona-10-making-phone.webp", "The Making", "From first message to the day, in five steps.", "The Making on a phone: a timeline from Tell us the plan to You approve it, with line drawings."],
           ["olona-12-prices-phone.webp", "Prices", "Starting prices as swing tickets, with lead times.", "Starting prices on a phone, shown as swing tickets for Bridal, Red carpet and Birthday."],
+          ["olona-21-booking-date-phone.webp", "Booking", "An honest date check before anything is sent.", "Booking step 2 on a phone: a calendar with the 15th picked and a note that eight weeks is tight."],
+          ["olona-18-tracking-order-phone.webp", "The dress page", "The gown drawing fills as the work moves on.", "A client's dress page for order OL-3108: a gown drawing filling in, the stage Being finished, and 62 days to her day."],
+          ["olona-10-making-phone.webp", "The Making", "From first message to the day, in five steps.", "The Making on a phone: a timeline from Tell us the plan to You approve it, with line drawings."],
           ["olona-14-studio-phone.webp", "The studio", "A Lagos workroom, and how a visit works.", "The studio section on a phone: a workroom with a dress form and pinned sketches, under the heading A Lagos house for dresses."],
           ["olona-15-studio-visit-card-phone.webp", "Visit card", "Where, when, and what to bring.", "The studio visit card on a phone: where, when and what to bring, with a Book a visit button."],
           ["olona-17-track-phone.webp", "Track my dress", "One reference opens the client's page.", "Track my dress on a phone: a reference field and an Open my page button."],
-          ["olona-18-tracking-order-phone.webp", "The dress page", "The gown drawing fills as the work moves on.", "A client's dress page for order OL-3108: a gown drawing filling in, the stage Being finished, and 62 days to her day."],
           ["olona-19-tracking-stages-phone.webp", "Stages", "Next fitting, payments, measurements, updates.", "The dress page stages: next fitting, payment progress, locked measurements and the approved design."],
-          ["olona-21-booking-date-phone.webp", "Booking", "An honest date check before anything is sent.", "Booking step 2 on a phone: a calendar with the 15th picked and a note that eight weeks is tight."],
           ["olona-22-booking-sent-phone.webp", "Booking sent", "A ready-written WhatsApp message with a reference.", "The end of booking: the gown O mark and the message Over to WhatsApp, with a reference number."],
           ["olona-24-studio-desk-phone.webp", "Studio desk", "The owner's side: today at the studio.", "The studio desk on a phone: Today at the studio, with fittings, payments to confirm and orders running tight."],
           ["olona-25-studio-desk-order-phone.webp", "An order", "Stage and note, shown on the client's page.", "An order in the studio desk: the stage set to Cutting, a note for the client and the fitting time."],
@@ -7170,24 +7181,24 @@
         deskScreens: [
           ["olona-02-home-desktop.webp", "Home, desktop", "Olona home page on desktop: the logo and headline Made on you beside a black lace gown marked with tailor's lines."],
           ["olona-09-collections-desktop.webp", "Collections, desktop", "Four collection cards on desktop: Ivory, Cut Once; The Print Room; Late Light; Black Thread."],
+          ["olona-23-booking-desktop.webp", "Booking, desktop", "The booking panel on desktop, open over the home page at the date step."],
           ["olona-13-prices-desktop.webp", "Prices, desktop", "Starting prices on desktop: four swing tickets beside the heading Priced from the pattern up."],
           ["olona-16-studio-desktop.webp", "Studio, desktop", "The studio section on desktop: the workroom photo beside the visit card."],
           ["olona-20-tracking-order-desktop.webp", "Dress page, desktop", "A client's dress page on desktop with the gown drawing and the current stage."],
-          ["olona-23-booking-desktop.webp", "Booking, desktop", "The booking panel on desktop, open over the home page at the date step."],
           ["olona-26-studio-desk-desktop.webp", "Studio desk, desktop", "The studio desk on desktop: four counts, payments to confirm, fittings this week and orders running tight."],
           ["olona-11-making-desktop.webp", "The Making, desktop", "The Making on desktop: the heading on the left and the timeline of steps with drawings on the right."]
         ],
         system: {
-          text: "Black and paper, like a cutting table. Headings are set in a tall, condensed face, with one italic serif word in each for the human voice. Pattern labels are set in a mono face. In the logo, the first O is solid cloth with a gown cut out of it: the finished garment leads the word and the pattern-thin letters follow.",
+          text: "Black and paper, like a cutting table. Tall condensed headings with one italic serif word for the human voice, and mono labels for the pattern. In the logo, the first O is solid cloth with a gown cut out of it.",
           src: "olona-03-brand-board.webp",
           alt: "Olona brand board: the logo on paper and on black, the gown-cut-out O mark, four typefaces and four colours."
         },
         results: [
-          ["Phone first", ": designed on a 390 px screen, then checked at 360, 390, 412 and 1440 px."],
-          ["Six automated browser tests", " run after every change: the film, booking, tracking, the studio desk, colour, and nothing left hidden on scroll."],
-          ["One self-contained file", ". Fonts, photos and drawings are all inside it, with nothing outside to break."],
-          ["Made for everyone", ": reduced motion is respected, controls are labelled for screen readers, and tap targets are at least 44 px."],
-          ["Ready for real content", ": swap in the photos, prices and studio details, then connect a database for live orders."]
+          ["Phone first", ": designed at 390 px, then checked at 360, 390, 412 and 1440 px."],
+          ["Six automated tests", " after every change, including that nothing is left hidden on scroll."],
+          ["One self-contained file", ": fonts, photos and drawings inside, nothing outside to break."],
+          ["Made for everyone", ": reduced motion respected, labelled controls, 44 px tap targets."],
+          ["Ready for real content", ": swap in real photos and prices, then connect a database for live orders."]
         ]
       }
     },
@@ -7825,7 +7836,7 @@
   }
 
   // Shows the first few items of each list; the button opens or closes the rest
-  function setupFold(button, groups, openLabel, closeLabel) {
+  function setupFold(button, groups, openLabel, closeLabel, extras, onChange) {
     const apply = (folded) => {
       groups.forEach(([box, keep]) => {
         Array.from(box.children).forEach((item, i) => {
@@ -7834,6 +7845,14 @@
         box.scrollLeft = 0;
         box.dispatchEvent(new Event("scroll"));
       });
+
+      (extras || []).forEach((node) => {
+        node.hidden = folded;
+      });
+
+      if (onChange) {
+        onChange(folded);
+      }
 
       button.dataset.folded = folded ? "1" : "0";
       button.setAttribute("aria-expanded", String(!folded));
@@ -7928,6 +7947,25 @@
       clipBox.appendChild(makeClip(clip));
     });
 
+    // The hidden drawings: the board and the opening film first, the rest behind one button
+    const mediaBox = document.getElementById("cs-media");
+    const moreMedia = document.getElementById("cs-more-media");
+    const foldMedia = !!m.foldMore;
+
+    show("cs-more-media", foldMedia);
+    mediaBox.classList.remove("is-short");
+
+    if (foldMedia) {
+      setupFold(
+        moreMedia,
+        [[clipBox, 1]],
+        "See the drawings up close",
+        "Show fewer",
+        [document.getElementById("cs-m-before-fig"), document.getElementById("cs-m-details-fig")],
+        (folded) => mediaBox.classList.toggle("is-short", folded)
+      );
+    }
+
     panel.querySelector(".olo-media").classList.toggle("no-clips", !clips.length);
     panel.querySelector(".olo-media-wrap").hidden = !(m.before || m.details || m.board || clips.length);
 
@@ -7966,7 +8004,13 @@
 
     show("cs-more-screens", screenCount > 12);
     if (screenCount > 12) {
-      setupFold(screenButton, [[phones, 8], [desk, 4]], "See all " + screenCount + " screens", "Show fewer screens");
+      setupFold(
+        screenButton,
+        [[phones, window.matchMedia("(min-width: 960px)").matches ? 4 : 6], [desk, 3]],
+        "See all " + screenCount + " screens",
+        "Show fewer screens",
+        m.scrollClip ? [document.getElementById("cs-scroll-clip")] : []
+      );
     }
 
     show("cs-more-feat", featCount > 6);
@@ -7977,6 +8021,11 @@
     show("cs-scroll-clip", !!m.scrollClip);
     if (m.scrollClip) {
       document.getElementById("cs-scroll-clip").appendChild(makeClip(m.scrollClip));
+
+      // With the screens folded, the scrolling clip waits behind the same button
+      if (screenCount > 12) {
+        document.getElementById("cs-scroll-clip").hidden = screenButton.dataset.folded === "1";
+      }
     }
 
     // Design system: words and a brand board when there is one, swatches and fonts otherwise
