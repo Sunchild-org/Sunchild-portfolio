@@ -4514,11 +4514,14 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    margin: 34px 0 -44px;
-    padding-bottom: 6%;
+    margin: 34px 0 34px;
   }
 
   .olo-browser {
+    position: absolute;
+    left: 0;
+    top: 9%;
+    width: 76%;
     border-radius: 12px;
     border: 1px solid #2A2A2E;
     background: #141416;
@@ -4548,11 +4551,11 @@
   }
 
   .olo-phone {
-    position: absolute;
-    right: 5%;
-    bottom: 0;
-    width: 33%;
-    border-radius: 22px;
+    position: relative;
+    display: block;
+    width: 52%;
+    margin-left: auto;
+    border-radius: 26px;
     border: 4px solid #161618;
     overflow: hidden;
     background: #161618;
@@ -4568,13 +4571,25 @@
   }
 
   /* Facts: five of them */
-  .csx-facts.is-five div:nth-child(n+3) {
+  .csx-facts.is-five {
+    grid-template-columns: 1fr;
+  }
+
+  .csx-facts.is-five div {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 14px;
+    align-items: baseline;
+    padding: 13px 16px;
+    border-right: 0;
     border-bottom: 1px solid #2A2A2E;
   }
 
+  .csx-facts.is-five dd {
+    margin-top: 0;
+  }
+
   .csx-facts.is-five div:last-child {
-    grid-column: 1 / -1;
-    border-right: 0;
     border-bottom: 0;
   }
 
@@ -4767,6 +4782,26 @@
     margin-top: 40px;
   }
 
+  .olo-more {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    margin-top: 22px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid #3A3A3E;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: #F4F1EC;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .olo-more:hover {
+    background: #1A1A1D;
+    border-color: #5A5A5E;
+  }
+
   /* Design system, result */
   .olo-brand {
     margin-top: 22px;
@@ -4834,6 +4869,20 @@
       padding-bottom: 8%;
     }
 
+    .olo-browser {
+      position: static;
+      width: auto;
+    }
+
+    .olo-phone {
+      position: absolute;
+      right: 5%;
+      bottom: 0;
+      width: 33%;
+      margin-left: 0;
+      border-radius: 22px;
+    }
+
     .csx-facts.is-five {
       grid-template-columns: 0.9fr 1.7fr 1fr 1fr 1.5fr;
     }
@@ -4841,12 +4890,17 @@
     .csx-facts.is-five div,
     .csx-facts.is-five div:nth-child(2n),
     .csx-facts.is-five div:nth-child(n+3) {
+      display: block;
+      padding: 14px 16px;
       border-right: 1px solid #2A2A2E;
       border-bottom: 0;
     }
 
+    .csx-facts.is-five dd {
+      margin-top: 5px;
+    }
+
     .csx-facts.is-five div:last-child {
-      grid-column: auto;
       border-right: 0;
     }
 
@@ -6232,6 +6286,7 @@
         <p class="olo-sub" data-olo hidden>On desktop</p>
         <div class="csx-gallery is-wide" id="cs-gallery-desk" data-olo hidden tabindex="0" aria-label="Desktop screens from the project"></div>
         <div class="olo-line" id="cs-line-desk" data-olo hidden aria-hidden="true"><span></span></div>
+        <button class="olo-more" id="cs-more-screens" type="button" data-olo hidden aria-expanded="false"></button>
 
         <figure class="olo-scroll" id="cs-scroll-clip" data-olo hidden></figure>
       </section>
@@ -6239,6 +6294,7 @@
       <section class="csx-chapter csx-reveal">
         <p class="csx-num">04 <span>What I built</span></p>
         <ol class="csx-features" id="cs-features"></ol>
+        <button class="olo-more" id="cs-more-feat" type="button" data-olo hidden aria-expanded="false"></button>
       </section>
 
       <section class="csx-chapter csx-reveal" id="cs-system-block">
@@ -7481,6 +7537,26 @@
     update();
   }
 
+  // Shows the first few items of each list; the button opens or closes the rest
+  function setupFold(button, groups, openLabel, closeLabel) {
+    const apply = (folded) => {
+      groups.forEach(([box, keep]) => {
+        Array.from(box.children).forEach((item, i) => {
+          item.hidden = folded && i >= keep;
+        });
+        box.scrollLeft = 0;
+        box.dispatchEvent(new Event("scroll"));
+      });
+
+      button.dataset.folded = folded ? "1" : "0";
+      button.setAttribute("aria-expanded", String(!folded));
+      button.textContent = folded ? openLabel : closeLabel;
+    };
+
+    button.onclick = () => apply(button.dataset.folded !== "1");
+    apply(true);
+  }
+
   function fillRich(c) {
     const r = c.rich;
     const on = !!r;
@@ -7549,6 +7625,21 @@
 
     bindLine(phones, document.getElementById("cs-line-phone"));
     bindLine(desk, document.getElementById("cs-line-desk"));
+
+    // A shorter page first: the rest opens with one button
+    setupFold(
+      document.getElementById("cs-more-screens"),
+      [[phones, 8], [desk, 4]],
+      "See all " + (r.phoneScreens.length + r.deskScreens.length) + " screens",
+      "Show fewer screens"
+    );
+
+    setupFold(
+      document.getElementById("cs-more-feat"),
+      [[document.getElementById("cs-features"), 4]],
+      "Show all " + c.features.length,
+      "Show fewer"
+    );
 
     document.getElementById("cs-scroll-clip").appendChild(makeClip(m.scrollClip));
 
