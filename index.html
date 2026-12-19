@@ -16,12 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sunchild">
 <meta property="og:title" content="Sunchild — Websites that feel like your business">
-<meta property="og:description" content="I study your trade, then design and build a site your customers can order from in a minute. Lagos · Nigeria & UK clients.">
+<meta property="og:description" content="I study your trade, then design and build a site your customers can order from in a minute. Lagos · Open to clients in Nigeria and the UK.">
 <meta property="og:url" content="https://sunchild-portfolio.vercel.app/">
 <meta property="og:image" content="https://sunchild-portfolio.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sunchild — Websites that feel like your business">
+<meta property="og:image:alt" content="Sunchild: websites that feel like your business, shown on phones with the Olona fashion house site in front">
 <meta property="og:locale" content="en_NG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sunchild — Websites that feel like your business">
@@ -162,7 +162,7 @@
     --soft: #BFB7AA;
     --muted: #8C877E;
     --sun: #FFB21A;
-    --glow: #E0915A;
+    --glow: #BDB8AE;
 
     --display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
     --serif: var(--display);
@@ -421,6 +421,11 @@
     color: var(--soft);
     margin-top: 14px;
     max-width: 34ch;
+  }
+
+  [data-fiverr][hidden],
+  [data-fiverr-only][hidden] {
+    display: none !important;
   }
 
   .hero-actions {
@@ -4468,8 +4473,12 @@
     z-index: 6;
   }
 
+  .case-sheet .cs-actions > [hidden] {
+    display: none !important;
+  }
+
   /* Every image is there from the start: no fade or slide on scroll */
-  .is-olona .csx-reveal {
+  .is-rich .csx-reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -4493,7 +4502,7 @@
     text-shadow: none;
   }
 
-  .is-olona .csx-tagline {
+  .is-rich .csx-tagline {
     max-width: 44ch;
     font-family: inherit;
     font-style: normal;
@@ -4502,11 +4511,11 @@
     color: rgba(244, 241, 236, 0.82);
   }
 
-  .is-olona .csx-hero[data-status="concept"] .csx-status {
+  .is-rich .csx-hero[data-status="concept"] .csx-status {
     display: none;
   }
 
-  .is-olona .csx-peek {
+  .is-rich .csx-peek {
     display: none;
   }
 
@@ -4519,6 +4528,10 @@
     max-width: 44ch;
     font-size: 12.5px;
     line-height: 1.55;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  .is-olona .csx-note {
     color: #8C8C8C;
   }
 
@@ -4574,6 +4587,23 @@
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  /* Cases with a phone picture only: the phone stands alone, centred */
+  .olo-art.is-phone-only .olo-browser {
+    display: none;
+  }
+
+  .olo-art.is-phone-only .olo-phone {
+    display: block;
+    width: min(62%, 250px);
+    margin: 0 auto;
+  }
+
+  /* Media without clips: the pictures share the row */
+  .olo-fig[hidden],
+  .olo-clips:empty {
+    display: none;
   }
 
   /* Facts: five of them */
@@ -4844,20 +4874,20 @@
     font-weight: 600;
   }
 
-  .is-olona .csx-result {
+  .is-rich .csx-result {
     background: #141416;
     border: 1px solid #2A2A2E;
   }
 
-  .is-olona .csx-result .csx-num span {
+  .is-rich .csx-result .csx-num span {
     color: #8C8C8C;
   }
 
-  .is-olona .csx-result .csx-num::after {
+  .is-rich .csx-result .csx-num::after {
     background: #2A2A2E;
   }
 
-  .is-olona .csx-result #cs-result {
+  .is-rich .csx-result #cs-result {
     font-size: 17px;
     font-weight: 500;
     line-height: 1.5;
@@ -4866,7 +4896,7 @@
 
   /* Desktop */
   @media (min-width: 960px) {
-    .is-olona .csx-hero {
+    .is-rich .csx-hero {
       grid-template-columns: 0.85fr 1.3fr;
     }
 
@@ -4881,6 +4911,24 @@
       right: 5%;
       bottom: 0;
       width: 33%;
+    }
+
+    .olo-art.is-phone-only {
+      padding-bottom: 0;
+    }
+
+    .olo-art.is-phone-only .olo-phone {
+      position: relative;
+      right: auto;
+      width: 290px;
+      margin: 0 auto;
+    }
+
+    .olo-media.no-clips {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "ba details"
+        "board board";
     }
 
     .csx-facts.is-five {
@@ -4933,7 +4981,7 @@
     .olo-clips { grid-area: clips; }
     .olo-board { grid-area: board; }
 
-    .is-olona .csx-hint {
+    .is-rich .csx-hint {
       display: none;
     }
 
@@ -5432,32 +5480,160 @@
 
   .footer-col a:hover .fl-arrow { opacity: 1; transform: none; }
 
-  .footer-col:last-child { grid-column: 1 / -1; }
 
-  .footer-mark {
-    margin: 8px 0 26px;
-    padding-bottom: 0.08em;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(60px, 20.5vw, 250px);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
-    text-align: center;
-    white-space: nowrap;
-    user-select: none;
-    background: linear-gradient(180deg, rgba(255, 178, 26, 0.34) 0%, rgba(255, 107, 26, 0.12) 55%, rgba(255, 107, 26, 0) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+  /* The horizon: a sun rising over the lagoon, like the logo */
+  .horizon {
+    --rise: 1;
+    position: relative;
+    height: clamp(220px, 56vw, 380px);
+    margin: 0;
+    pointer-events: none;
+  }
+
+  /* The sky stops at the waterline, so the sun is cut cleanly there */
+  .hz-sky {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 34%;
+    clip-path: inset(-100vh -100vw 0 -100vw);
+  }
+
+  .hz-glow {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 150%;
+    height: 100%;
+    transform: translateX(-50%);
+    background: radial-gradient(50% 100% at 50% 100%, rgba(255, 150, 40, 0.26), rgba(255, 107, 26, 0.08) 45%, transparent 72%);
+    opacity: calc(0.4 + var(--rise) * 0.6);
+  }
+
+  .hz-sun {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: clamp(150px, 40vw, 320px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, calc(50% + (1 - var(--rise)) * 40%));
+    background: linear-gradient(180deg, #FFD166 0%, #FFB21A 38%, #FF8A1A 72%, #F0641A 100%);
+    box-shadow:
+      0 0 60px 10px rgba(255, 160, 40, 0.28),
+      0 0 160px 40px rgba(255, 107, 26, 0.14);
+  }
+
+  .hz-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 34%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(242, 237, 228, 0.35) 25%, rgba(255, 214, 150, 0.95) 50%, rgba(242, 237, 228, 0.35) 75%, transparent);
+  }
+
+  .hz-water {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 34%;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: clamp(9px, 2.2vw, 16px);
+    padding-top: clamp(12px, 3vw, 22px);
+    background: radial-gradient(34% 60% at 50% 0%, rgba(255, 120, 30, calc(0.05 + var(--rise) * 0.1)), transparent 70%);
+  }
+
+  .hz-water i {
+    display: block;
+    height: clamp(3px, 0.7vw, 6px);
+    border-radius: 99px;
+    background: linear-gradient(90deg, rgba(255, 107, 26, 0), #FF8A1A 20%, #FF6B1A 80%, rgba(194, 65, 12, 0));
+    transform-origin: center;
+    animation: hzShimmer 6s ease-in-out infinite;
+  }
+
+  .hz-water i:nth-child(1) {
+    width: calc(clamp(150px, 40vw, 320px) * (0.7 + var(--rise) * 0.3));
+    opacity: 0.85;
+  }
+
+  .hz-water i:nth-child(2) {
+    width: calc(clamp(150px, 40vw, 320px) * (0.45 + var(--rise) * 0.2));
+    opacity: 0.6;
+    animation-delay: -1.5s;
+  }
+
+  .hz-water i:nth-child(3) {
+    width: calc(clamp(150px, 40vw, 320px) * (0.26 + var(--rise) * 0.1));
+    opacity: 0.4;
+    animation-delay: -3s;
+  }
+
+  .hz-water i:nth-child(4) {
+    width: calc(clamp(150px, 40vw, 320px) * 0.12);
+    opacity: 0.25;
+    animation-delay: -4.5s;
+  }
+
+  @keyframes hzShimmer {
+    0%,
+    100% {
+      transform: translateX(0) scaleX(1);
+    }
+
+    50% {
+      transform: translateX(6px) scaleX(0.94);
+    }
+  }
+
+  .hz-tag {
+    position: absolute;
+    bottom: calc(34% + 12px);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(242, 237, 228, 0.42);
+  }
+
+  .hz-tag-left {
+    left: 0;
+  }
+
+  .hz-tag-right {
+    right: 0;
+  }
+
+  /* Phones: one quiet line under the water instead of two labels beside the sun */
+  @media (max-width: 699px) {
+    .hz-tag-left {
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      text-align: center;
+    }
+
+    .hz-tag-right {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hz-water i {
+      animation: none;
+    }
   }
 
   .site-footer .footer-base {
     position: relative;
     align-items: center;
     gap: 12px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(242, 237, 228, 0.12);
+    padding-top: 14px;
   }
 
   .to-top {
@@ -5487,13 +5663,12 @@
     .site-footer { padding: 0 40px 34px; }
 
     .site-footer .footer-inner {
-      grid-template-columns: 1.7fr 1fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr;
       gap: 40px;
       padding: 72px 0 56px;
     }
 
     .footer-brand { grid-column: auto; }
-    .footer-col:last-child { grid-column: auto; }
     .site-footer .footer-links { flex-direction: row; }
   }
 
@@ -5748,13 +5923,13 @@
         <div class="picker">
           <p class="eyebrow picker-label" data-intro>Pick your business</p>
           <ul class="trades" id="trades">
-            <li><button class="trade" type="button" data-trade="fashion" aria-pressed="true" data-intro>Fashion<span class="trade-sub">Irisimi</span></button></li>
-            <li><button class="trade" type="button" data-trade="house" aria-pressed="false" data-intro>Fashion house<span class="trade-sub">Olona</span></button></li>
+            <li><button class="trade" type="button" data-trade="house" aria-pressed="true" data-intro>Fashion house<span class="trade-sub">Olona</span></button></li>
+            <li><button class="trade" type="button" data-trade="fashion" aria-pressed="false" data-intro>Fashion<span class="trade-sub">Irisimi</span></button></li>
             <li><button class="trade" type="button" data-trade="events" aria-pressed="false" data-intro>Events &amp; cakes<span class="trade-sub">Becker's</span></button></li>
             <li><button class="trade" type="button" data-trade="apps" aria-pressed="false" data-intro>Apps<span class="trade-sub">Farmaid</span></button></li>
           </ul>
           <span class="marker" id="marker" aria-hidden="true"></span>
-          <p class="sr-only" aria-live="polite" id="trade-status">Showing a fashion website.</p>
+          <p class="sr-only" aria-live="polite" id="trade-status">Showing a fashion house website, Olona, a concept project.</p>
         </div>
 
         <div class="device-zone" id="device-zone" data-intro aria-hidden="true">
@@ -5775,8 +5950,8 @@
                       <span class="island"></span>
 
                       <div class="pages">
-                        <img class="shot is-on" data-page="fashion" fetchpriority="high" src="images/screen-fashion.webp" data-shot="fashion" alt="" decoding="async">
-                        <img class="shot" data-page="house" src="images/olona/olona-01-home-phone.webp" data-shot="house" alt="" decoding="async">
+                        <img class="shot" data-page="fashion" src="images/screen-fashion.webp" data-shot="fashion" alt="" decoding="async">
+                        <img class="shot is-on" data-page="house" fetchpriority="high" src="images/olona/olona-01-home-phone.webp" data-shot="house" alt="" decoding="async">
                         <img class="shot" data-page="events" src="images/screen-events.webp" data-shot="events" alt="" decoding="async">
                         <div class="shot shot-app" data-page="apps">
                           <img src="images/screen-apps.webp" data-shot="apps" alt="" decoding="async">
@@ -5815,7 +5990,7 @@
   <!-- ================= Selected work ================= -->
   <section class="work" id="work" aria-labelledby="work-title">
     <p class="eyebrow">01 — Work</p>
-    <h2 class="section-title" id="work-title">Built for real <em>brands.</em></h2>
+    <h2 class="section-title" id="work-title">Selected <em>work.</em></h2>
     <p class="section-intro">Every site starts from the client's own trade, so no two share a layout. Tap one to see the idea behind it.</p>
 
     <ul class="cases">
@@ -5844,7 +6019,7 @@
               <span class="case-title">Irisimi</span>
               <span class="case-meta">Dress studio · Lagos</span>
             </span>
-            <span class="status">Launching soon</span>
+            <span class="status">Launching 2027</span>
           </span>
         </button>
       </li>
@@ -5858,7 +6033,7 @@
               <span class="case-title">Becker's</span>
               <span class="case-meta">Events &amp; pastries · Lagos</span>
             </span>
-            <span class="status">Launching soon</span>
+            <span class="status">Launching 2027</span>
             <span class="case-arrow" aria-hidden="true">→</span>
           </span>
         </button>
@@ -5944,21 +6119,21 @@
           <h3 class="step-title">Design</h3>
           <p class="step-text">I study your trade, your customers and your rivals, then design your home page on a phone. You approve or change it before I write any code.</p>
           <ul class="step-tags"><li>Market research</li><li>Home page design</li><li>Your approval</li></ul>
-          <p class="step-meta"><span class="when"><b>When</b>Days 2–7</span><span class="get"><b>You get</b>A home page design to approve</span></p>
+          <p class="step-meta"><span class="when"><b>When</b>Days 2–5</span><span class="get"><b>You get</b>A home page design to approve</span></p>
         </li>
         <li class="step" data-step="2">
           <span class="step-no">03 · Build</span>
           <h3 class="step-title">Build</h3>
           <p class="step-text">I build it phone-first with your photos, prices and WhatsApp orders. You follow progress on a private link and tell me what to adjust.</p>
           <ul class="step-tags"><li>Phone first</li><li>Fast</li><li>Private preview</li></ul>
-          <p class="step-meta"><span class="when"><b>When</b>Weeks 2–5</span><span class="get"><b>You get</b>A private link to review each part</span></p>
+          <p class="step-meta"><span class="when"><b>When</b>Weeks 2–3</span><span class="get"><b>You get</b>A private link to review each part</span></p>
         </li>
         <li class="step" data-step="3">
           <span class="step-no">04 · Launch</span>
           <h3 class="step-title">Launch</h3>
           <p class="step-text">Domain, Google listing, speed and safety checks, then it goes live. You get simple guides so you can change text and photos yourself.</p>
           <ul class="step-tags"><li>Domain</li><li>Google listing</li><li>Guides</li></ul>
-          <p class="step-meta"><span class="when"><b>When</b>Final week</span><span class="get"><b>You get</b>Your live site, domain and guides</span></p>
+          <p class="step-meta"><span class="when"><b>When</b>Week 4</span><span class="get"><b>You get</b>Your live site, domain and guides</span></p>
         </li>
         <li class="step" data-step="4">
           <span class="step-no">05 · Care</span>
@@ -6076,12 +6251,12 @@
             <dd>Lagos &amp; Ogun</dd>
           </div>
           <div>
-            <dt>Clients in</dt>
+            <dt>Open to clients in</dt>
             <dd>Nigeria &amp; the UK</dd>
           </div>
           <div>
             <dt>Replies</dt>
-            <dd>Within hours</dd>
+            <dd>Usually same day</dd>
           </div>
         </dl>
 
@@ -6124,7 +6299,7 @@
       </details>
       <details class="qa" name="faq">
         <summary>I'm outside Nigeria. Can we work together?<span class="qa-icon" aria-hidden="true"></span></summary>
-        <div class="qa-body"><p>Yes. I work with clients in the UK and beyond, with prices in pounds or dollars, and we talk on WhatsApp or video calls. You can also hire me through Fiverr.</p></div>
+        <div class="qa-body"><p>Yes. I take on clients in the UK and beyond, with prices in pounds or dollars, and we talk on WhatsApp or video calls.<span data-fiverr-only hidden> You can also hire me through Fiverr.</span></p></div>
       </details>
       <details class="qa" name="faq">
         <summary>What do I need to get started?<span class="qa-icon" aria-hidden="true"></span></summary>
@@ -6162,7 +6337,7 @@
         <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-s"/></svg></span>
         <span class="brand-name">sunchild</span>
       </a>
-      <p class="footer-line">Websites and apps for brands that want to stand out. Designed and built in Lagos.</p>
+      <p class="footer-line">Business websites, online ordering, web apps and monthly care, for brands that want to stand out. Designed and built in Lagos.</p>
       <p class="footer-status"><span class="footer-dot" aria-hidden="true"></span>Taking new projects<span class="footer-sep" aria-hidden="true">·</span><span data-lagos-time>--:--</span> in Lagos</p>
     </div>
 
@@ -6174,16 +6349,6 @@
         <li><a href="#packages">Packages</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#faq">FAQ</a></li>
-      </ul>
-    </nav>
-
-    <nav class="footer-col" aria-label="Services">
-      <h3>Services</h3>
-      <ul>
-        <li><a href="#packages">Business websites</a></li>
-        <li><a href="#packages">Online ordering</a></li>
-        <li><a href="#work">Web apps</a></li>
-        <li><a href="#packages">Monthly care</a></li>
       </ul>
     </nav>
 
@@ -6199,10 +6364,25 @@
     </nav>
   </div>
 
-  <div class="footer-mark" aria-hidden="true">sunchild</div>
+  <!-- The page ends where it began: the sun rising over the lagoon -->
+  <div class="horizon" id="horizon" aria-hidden="true">
+    <span class="hz-sky">
+      <span class="hz-glow"></span>
+      <span class="hz-sun"></span>
+    </span>
+    <span class="hz-line"></span>
+    <span class="hz-water">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+    <span class="hz-tag hz-tag-left">Lagos, Nigeria</span>
+    <span class="hz-tag hz-tag-right">6.52° N · 3.38° E</span>
+  </div>
 
   <div class="footer-base">
-    <span class="fb-copy">© <span id="year">2026</span> Sunchild<span class="fb-by"> · Made by Samson</span></span>
+    <span class="fb-copy">© <span id="year">2026</span> Sunchild<span class="fb-by"> · Made by Samson in Lagos</span></span>
     <a href="#top" class="to-top" aria-label="Back to top"><span>Back to top</span><i aria-hidden="true">↑</i></a>
   </div>
 </footer>
@@ -6231,7 +6411,7 @@
           <p class="csx-tagline" id="cs-tagline" data-cs-fade></p>
           <p class="csx-status" data-cs-fade><span class="csx-dot" aria-hidden="true"></span><span id="cs-status"></span></p>
           <div class="csx-visit" data-olo data-cs-fade hidden>
-            <a class="btn btn-solid" id="cs-hero-link" href="#" target="_blank" rel="noopener">Visit the live site</a>
+            <a class="btn btn-solid" id="cs-hero-link" href="#" target="_blank" rel="noopener">Visit the live site ↗</a>
             <p class="csx-note" id="cs-note"></p>
           </div>
         </div>
@@ -6259,16 +6439,16 @@
 
       <section class="csx-chapter csx-reveal olo-media-wrap" data-olo hidden>
         <div class="olo-media">
-          <figure class="olo-fig olo-ba">
+          <figure class="olo-fig olo-ba" id="cs-m-before-fig">
             <img id="cs-m-before" alt="" width="1770" height="810" loading="lazy" decoding="async">
             <figcaption id="cs-m-before-cap"></figcaption>
           </figure>
-          <figure class="olo-fig olo-details">
+          <figure class="olo-fig olo-details" id="cs-m-details-fig">
             <img id="cs-m-details" alt="" width="2400" height="341" loading="lazy" decoding="async">
             <figcaption id="cs-m-details-cap"></figcaption>
           </figure>
           <div class="olo-clips" id="cs-clips"></div>
-          <figure class="olo-fig olo-board">
+          <figure class="olo-fig olo-board" id="cs-m-board-fig">
             <img id="cs-m-board" alt="" width="2400" height="1132" loading="lazy" decoding="async">
             <figcaption id="cs-m-board-cap"></figcaption>
           </figure>
@@ -6283,7 +6463,7 @@
         <div class="csx-gallery" id="cs-gallery" tabindex="0" aria-label="Screens from the project"></div>
         <div class="olo-line" id="cs-line-phone" data-olo hidden aria-hidden="true"><span></span></div>
 
-        <p class="olo-sub" data-olo hidden>On desktop</p>
+        <p class="olo-sub" id="cs-desk-label" data-olo hidden>On desktop</p>
         <div class="csx-gallery is-wide" id="cs-gallery-desk" data-olo hidden tabindex="0" aria-label="Desktop screens from the project"></div>
         <div class="olo-line" id="cs-line-desk" data-olo hidden aria-hidden="true"><span></span></div>
         <button class="olo-more" id="cs-more-screens" type="button" data-olo hidden aria-expanded="false"></button>
@@ -6361,7 +6541,7 @@
      Settings — change these
      ========================================================= */
   const WHATSAPP_NUMBER = "2349047369961";
-  const FIVERR_URL = "https://www.fiverr.com/";   // REPLACE: your Fiverr profile link
+  const FIVERR_URL = "";   // PASTE your Fiverr profile link here; every Fiverr button and line appears when it is set
   const AUTO_SWITCH_SECONDS = 4.2;   // how often the phone changes trade until someone taps
 
   const TRADES = {
@@ -6383,7 +6563,7 @@
     }
   };
 
-  const ORDER = ["fashion", "house", "events", "apps"];
+  const ORDER = ["house", "fashion", "events", "apps"];
 
   /* ---------- Links ---------- */
   document.querySelectorAll("[data-wa]").forEach((link) => {
@@ -6393,9 +6573,24 @@
   });
 
   document.querySelectorAll("[data-fiverr]").forEach((link) => {
-    link.href = FIVERR_URL;
-    link.target = "_blank";
-    link.rel = "noopener";
+    const item = link.closest("li");
+
+    if (FIVERR_URL) {
+      link.href = FIVERR_URL;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+
+      if (item) {
+        item.hidden = true;
+      }
+    }
+  });
+
+  document.querySelectorAll("[data-fiverr-only]").forEach((node) => {
+    node.hidden = !FIVERR_URL;
   });
 
   /* =========================================================
@@ -6437,7 +6632,7 @@
   const status = document.getElementById("trade-status");
   const tradeButtons = [...document.querySelectorAll(".trade")];
 
-  let current = "fashion";
+  let current = "house";
   let spin = 0;
   let switching = null;
   let autoTimer = null;
@@ -6922,6 +7117,7 @@
       fonts: [],
       built: ["HTML", "CSS", "JavaScript", "SVG", "Python (the pattern drawings)", "Playwright (testing)", "GitHub Pages"],
       rich: {
+        base: "images/olona/",
         note: "Olona is a fictional fashion house made for this portfolio. The photos are free stock, and the prices and orders are samples.",
         heroDesktop: { src: "olona-02-home-desktop.webp", alt: "Olona home page on desktop: the logo and headline Made on you beside a black lace gown marked with tailor's lines." },
         heroPhone: { src: "olona-01-home-phone.webp", alt: "Olona home screen on a phone: a woman in a black lace gown with tailor's measurement lines drawn over it, under the headline Made on you." },
@@ -6997,11 +7193,11 @@
     },
     irisimi: {
       name: "Irisimi",
-      eyebrow: "Featured case study · Dress studio",
+      eyebrow: "Case study · Dress studio",
       tagline: "A custom clothing brand turned into a fashion magazine you can order from.",
       client: "Irisimi",
       where: "Lagos",
-      time: "2 weeks",
+      time: "3–4 weeks",
       role: "Research, design, build",
       type: "One page",
       shot: "fashion",
@@ -7011,7 +7207,7 @@
       brief: "A Lagos custom clothing brand whose work lived only on Instagram, with no simple way for a client to show what she wants.",
       idea: "The site reads like her own fashion magazine, The Era of Audacity. Its Fitting Room lets a client design a piece on a figure drawn to her measurements and send it on WhatsApp.",
       goal: "A client arrives with a finished design, her measurements and a budget, instead of asking \"how much for a dress?\"",
-      result: "",
+      result: "Launching in 2027. Real results will be shared here once clients are using it.",
       screens: [
         { shot: "fashion", cap: "The cover" },
         { shot: "iri-collection", cap: "The collection" },
@@ -7035,7 +7231,37 @@
         { name: "Playfair Display", use: "Headlines" },
         { name: "Manrope", use: "Body and labels" }
       ],
-      built: ["HTML & CSS", "JavaScript", "Canvas", "WhatsApp"]
+      built: ["HTML & CSS", "JavaScript", "Canvas", "WhatsApp"],
+      rich: {
+        base: "images/",
+        note: "Designed and built for Irisimi, a dress studio in Lagos. The site launches in 2027, and the live link will be added then.",
+        heroPhone: { src: "screen-fashion.webp", alt: "The Irisimi site on a phone: the magazine cover of The Era of Audacity.", w: 750, h: 1630 },
+        labels: { brief: "The challenge", idea: "The idea: a magazine you can order from", gallery: "Screens", goal: "Goal and result" },
+        facts: [
+          ["Client", "Irisimi, a dress studio in Lagos"],
+          ["Scope", "Research, design and build: magazine site, Fitting Room, WhatsApp orders"],
+          ["Timeline", "3–4 weeks"],
+          ["Designed for", "Phone first, then desktop"],
+          ["Status", "Launching 2027"]
+        ],
+        brief: [
+          "A Lagos custom clothing brand whose work lived only on Instagram.",
+          "A client who wanted a piece had no simple way to show what she meant, so most orders began with the same message: how much for a dress?",
+          "The brief: let a client show exactly what she wants before she sends the first message."
+        ],
+        idea: [
+          "The site reads like the brand's own fashion magazine, The Era of Audacity: a cover, contents and features, so the work reads as an editorial, not a shop.",
+          "Its Fitting Room lets a client design a piece on a figure drawn to her measurements, with a starting price and fabric amount as she goes.",
+          "When she's done, the finished design goes to WhatsApp as one picture."
+        ],
+        phoneScreens: [
+          ["screen-fashion.webp", "The cover", "The brand as a magazine: The Era of Audacity.", "The Irisimi magazine cover on a phone.", 750, 1630],
+          ["case-iri-collection.webp", "The collection", "The pieces, laid out like an editorial spread.", "The Irisimi collection pages on a phone.", 560, 1151],
+          ["case-iri-fitting.webp", "The Fitting Room", "Shape, fabric and colour, live on her figure.", "The Fitting Room on a phone: a figure with a dress being designed.", 560, 1151],
+          ["case-iri-send.webp", "Send your design", "One design sheet, ready for WhatsApp.", "The design sheet ready to send on WhatsApp.", 560, 1151]
+        ],
+        results: []
+      }
     },
     beckers: {
       name: "Becker's",
@@ -7043,7 +7269,7 @@
       tagline: "An event planner and baker whose customers can plan a party and order a cake in one place.",
       client: "Becker's Events & Pastries",
       where: "Lagos",
-      time: "3 weeks",
+      time: "3–4 weeks",
       role: "Research, design, build",
       type: "One page",
       shot: "events",
@@ -7053,7 +7279,7 @@
       brief: "An event planner and baker who takes every order on WhatsApp. Customers asked the same questions again and again before they could order.",
       idea: "A cake and event builder: pick the occasion, size and flavour, see a starting price, and send a neat order to WhatsApp in one tap.",
       goal: "Fewer repeated questions, and every order reaches WhatsApp complete and ready to confirm.",
-      result: "",
+      result: "Launching in 2027. Real results will be shared here once customers are ordering through it.",
       screens: [
         { shot: "events", cap: "Home" },
         { shot: "bek-builder", cap: "Plan or order" },
@@ -7078,15 +7304,45 @@
         { name: "Gloock", use: "Headlines" },
         { name: "Figtree", use: "Body and buttons" }
       ],
-      built: ["HTML & CSS", "JavaScript", "Google Sheets", "WhatsApp"]
+      built: ["HTML & CSS", "JavaScript", "Google Sheets", "WhatsApp"],
+      rich: {
+        base: "images/",
+        note: "Designed and built for Becker's Events & Pastries in Lagos. The site launches in 2027, and the live link will be added then.",
+        heroPhone: { src: "screen-events.webp", alt: "The Becker's site on a phone: the home screen.", w: 750, h: 1630 },
+        labels: { brief: "The challenge", idea: "The idea: plan the party, order the cake", gallery: "Screens", goal: "Goal and result" },
+        facts: [
+          ["Client", "Becker's Events & Pastries, Lagos"],
+          ["Scope", "Research, design and build: one-page site, cake and event builder, orders saved to a sheet"],
+          ["Timeline", "3–4 weeks"],
+          ["Designed for", "Phone first, then desktop"],
+          ["Status", "Launching 2027"]
+        ],
+        brief: [
+          "An event planner and baker in Lagos who takes every order on WhatsApp.",
+          "Customers asked the same questions again and again before they could order, and orders often arrived with details missing.",
+          "The brief: answer those questions on the page, and send every order complete."
+        ],
+        idea: [
+          "One place to plan a party and order a cake.",
+          "A step-by-step builder: pick the occasion, size, flavour and extras, and a starting price updates with every choice.",
+          "One tap sends a neat, complete order to WhatsApp, and a copy is saved to a sheet the owner can check."
+        ],
+        phoneScreens: [
+          ["screen-events.webp", "Home", "Events and pastries, in one place.", "The Becker's home screen on a phone.", 750, 1630],
+          ["case-bek-builder.webp", "Plan or order", "The builder, one choice at a time.", "The cake and event builder on a phone.", 560, 1151],
+          ["case-bek-pastries.webp", "Treats with prices", "Pastries with their prices.", "Pastries with prices on a phone.", 560, 1151],
+          ["case-bek-stories.webp", "Event stories", "Past events, shown like stories.", "Past events shown as stories on a phone.", 560, 1151]
+        ],
+        results: []
+      }
     },
     farmaid: {
       name: "Farmaid",
-      eyebrow: "Case study · Web app",
+      eyebrow: "Own product · Web app",
       tagline: "A free garden helper that tells you what's wrong with a plant and what to do next.",
       client: "Own product",
       where: "Nigeria",
-      time: "In progress",
+      time: "Ongoing",
       role: "Product, design, build",
       type: "Web app",
       shot: "apps",
@@ -7096,7 +7352,7 @@
       brief: "Home gardeners and small farmers lose crops to problems they can't name, and advice online is hard to follow.",
       idea: "Point your phone at a leaf, get the likely problem and plain steps to fix it, plus a crop guide and watering help shaped by the local season.",
       goal: "A gardener names the problem in seconds and knows what to do next.",
-      result: "",
+      result: "Live and free to use. It's still growing, and real usage will be shared here as it builds up.",
       screens: [
         { shot: "apps", cap: "Today" },
         { shot: "farm-sky", cap: "A living sky for the season", detail: true },
@@ -7116,7 +7372,38 @@
         { hex: "#893C1D", name: "Alert" }
       ],
       fonts: [],
-      built: ["React", "Vercel", "Camera", "Weather data"]
+      built: ["React", "Vercel", "Camera", "Weather data"],
+      rich: {
+        base: "images/",
+        note: "Farmaid is my own product. It's live and free to use, and it keeps growing.",
+        heroPhone: { src: "screen-apps.webp", alt: "Farmaid on a phone: the Today screen.", w: 750, h: 1630 },
+        labels: { brief: "The challenge", idea: "The idea: a garden helper in your pocket", gallery: "Screens", goal: "Goal and result" },
+        facts: [
+          ["Type", "Own product, free to use"],
+          ["Scope", "Product, design and build: leaf check, crop guide, watering help"],
+          ["Timeline", "Ongoing"],
+          ["Designed for", "Phone first, light on data"],
+          ["Live", "https://farmaid1.vercel.app"]
+        ],
+        brief: [
+          "Home gardeners and small farmers lose crops to problems they can't name.",
+          "Advice online is hard to follow, and it rarely fits the local season.",
+          "The brief: name the problem in seconds, and say plainly what to do next."
+        ],
+        idea: [
+          "Point your phone at a leaf and get the likely problem, with plain steps to fix it.",
+          "Around it sit a crop guide and watering help shaped by the local season, like Harmattan.",
+          "It's built light, so it loads fast on low-cost phones."
+        ],
+        media: {
+          before: { src: "case-farm-sky.webp", cap: "A living sky that follows the season.", alt: "Farmaid's sky panel showing the season and the weather.", w: 640, h: 469 },
+          details: { src: "case-farm-crops.webp", cap: "Crop progress at a glance.", alt: "Farmaid's crop progress cards.", w: 640, h: 334 }
+        },
+        phoneScreens: [
+          ["screen-apps.webp", "Today", "Your garden today, in one screen.", "The Farmaid Today screen on a phone.", 750, 1630]
+        ],
+        results: []
+      }
     }
   };
 
@@ -7562,7 +7849,8 @@
     const on = !!r;
     const heroLink = document.getElementById("cs-hero-link");
 
-    panel.classList.toggle("is-olona", on);
+    panel.classList.toggle("is-rich", on);
+    panel.classList.toggle("is-olona", c === CASES.olona);
     panel.querySelectorAll("[data-olo]").forEach((node) => {
       node.hidden = !on;
     });
@@ -7580,45 +7868,84 @@
       return;
     }
 
-    // Hero
-    document.getElementById("cs-note").textContent = r.note;
-    heroLink.href = c.url;
+    const base = r.base;
+    const show = (id, yes) => {
+      document.getElementById(id).hidden = !yes;
+    };
 
+    // Hero: a live link only when there is one; the honest note always
+    document.getElementById("cs-note").textContent = r.note;
+    heroLink.hidden = !c.url;
+    heroLink.href = c.url || "#";
+
+    const art = panel.querySelector(".olo-art");
     const heroDesktop = document.getElementById("cs-art-desktop");
     const heroPhone = document.getElementById("cs-art-phone");
-    heroDesktop.src = OLO_IMAGES + r.heroDesktop.src;
-    heroDesktop.alt = r.heroDesktop.alt;
-    heroPhone.src = OLO_IMAGES + r.heroPhone.src;
-    heroPhone.alt = r.heroPhone.alt;
 
-    // Idea: pictures and clips
-    const m = r.media;
+    art.classList.toggle("is-phone-only", !r.heroDesktop);
+
+    if (r.heroDesktop) {
+      heroDesktop.src = base + r.heroDesktop.src;
+      heroDesktop.alt = r.heroDesktop.alt;
+    } else {
+      heroDesktop.removeAttribute("src");
+      heroDesktop.alt = "";
+    }
+
+    heroPhone.src = base + r.heroPhone.src;
+    heroPhone.alt = r.heroPhone.alt;
+    heroPhone.width = r.heroPhone.w || 780;
+    heroPhone.height = r.heroPhone.h || 1688;
+
+    // Idea: pictures and clips, each one only if the project has it
+    const m = r.media || {};
+    const clips = m.clips || [];
+
     [["before", "cs-m-before"], ["details", "cs-m-details"], ["board", "cs-m-board"]].forEach(([key, id]) => {
       const img = document.getElementById(id);
-      img.src = OLO_IMAGES + m[key].src;
-      img.alt = m[key].alt;
-      document.getElementById(id + "-cap").textContent = m[key].cap;
+      const item = m[key];
+
+      show(id + "-fig", !!item);
+
+      if (!item) {
+        img.removeAttribute("src");
+        return;
+      }
+
+      img.src = base + item.src;
+      img.alt = item.alt;
+
+      if (item.w) {
+        img.width = item.w;
+        img.height = item.h;
+      }
+
+      document.getElementById(id + "-cap").textContent = item.cap;
     });
 
     const clipBox = document.getElementById("cs-clips");
-    m.clips.forEach((clip) => {
+    clips.forEach((clip) => {
       clipBox.appendChild(makeClip(clip));
     });
+
+    panel.querySelector(".olo-media").classList.toggle("no-clips", !clips.length);
+    panel.querySelector(".olo-media-wrap").hidden = !(m.before || m.details || m.board || clips.length);
 
     // Screens
     const phones = document.getElementById("cs-gallery");
     phones.classList.add("is-grid");
     phones.innerHTML = "";
-    r.phoneScreens.forEach(([file, title, text, alt], i) => {
-      const picture = makeImage(OLO_IMAGES + file, alt, 780, 1688);
+    r.phoneScreens.forEach(([file, title, text, alt, w, h], i) => {
+      const picture = makeImage(base + file, alt, w || 780, h || 1688);
       phones.appendChild(shotFigure(title, text, String(i + 1).padStart(2, "0"), picture, false));
     });
     phones.scrollLeft = 0;
 
     const desk = document.getElementById("cs-gallery-desk");
+    const deskScreens = r.deskScreens || [];
     desk.innerHTML = "";
-    r.deskScreens.forEach(([file, title, alt]) => {
-      const picture = makeImage(OLO_IMAGES + file, alt, 1440, 900);
+    deskScreens.forEach(([file, title, alt]) => {
+      const picture = makeImage(base + file, alt, 1440, 900);
       desk.appendChild(shotFigure(title, "", "", picture, true));
     });
     desk.scrollLeft = 0;
@@ -7626,33 +7953,53 @@
     bindLine(phones, document.getElementById("cs-line-phone"));
     bindLine(desk, document.getElementById("cs-line-desk"));
 
-    // A shorter page first: the rest opens with one button
-    setupFold(
-      document.getElementById("cs-more-screens"),
-      [[phones, 8], [desk, 4]],
-      "See all " + (r.phoneScreens.length + r.deskScreens.length) + " screens",
-      "Show fewer screens"
-    );
+    show("cs-desk-label", deskScreens.length > 0);
+    show("cs-gallery-desk", deskScreens.length > 0);
+    show("cs-line-desk", deskScreens.length > 0);
+    show("cs-line-phone", r.phoneScreens.length > 2);
 
-    setupFold(
-      document.getElementById("cs-more-feat"),
-      [[document.getElementById("cs-features"), 4]],
-      "Show all " + c.features.length,
-      "Show fewer"
-    );
+    // A shorter page first: long lists open with one button
+    const screenButton = document.getElementById("cs-more-screens");
+    const screenCount = r.phoneScreens.length + deskScreens.length;
+    const featButton = document.getElementById("cs-more-feat");
+    const featCount = (c.features || []).length;
 
-    document.getElementById("cs-scroll-clip").appendChild(makeClip(m.scrollClip));
+    show("cs-more-screens", screenCount > 12);
+    if (screenCount > 12) {
+      setupFold(screenButton, [[phones, 8], [desk, 4]], "See all " + screenCount + " screens", "Show fewer screens");
+    }
 
-    // Design system
-    document.getElementById("cs-system-text").textContent = r.system.text;
+    show("cs-more-feat", featCount > 6);
+    if (featCount > 6) {
+      setupFold(featButton, [[document.getElementById("cs-features"), 4]], "Show all " + featCount, "Show fewer");
+    }
+
+    show("cs-scroll-clip", !!m.scrollClip);
+    if (m.scrollClip) {
+      document.getElementById("cs-scroll-clip").appendChild(makeClip(m.scrollClip));
+    }
+
+    // Design system: words and a brand board when there is one, swatches and fonts otherwise
+    const system = r.system;
     const brand = document.getElementById("cs-system-img");
-    brand.src = OLO_IMAGES + r.system.src;
-    brand.alt = r.system.alt;
+
+    show("cs-system-text", !!system);
+    show("cs-system-fig", !!(system && system.src));
+    document.getElementById("cs-system-text").textContent = system ? system.text : "";
+
+    if (system && system.src) {
+      brand.src = base + system.src;
+      brand.alt = system.alt;
+    } else {
+      brand.removeAttribute("src");
+    }
 
     // Result list
     const results = document.getElementById("cs-result-list");
+    const resultItems = r.results || [];
     results.innerHTML = "";
-    r.results.forEach(([lead, rest]) => {
+    show("cs-result-list", resultItems.length > 0);
+    resultItems.forEach(([lead, rest]) => {
       const li = document.createElement("li");
       li.append(makeEl("strong", "", lead), rest);
       results.appendChild(li);
@@ -7693,7 +8040,7 @@
     set("cs-goal", c.goal);
     set("cs-result", c.result);
     set("cs-next-name", CASES[nextId].name);
-    set("cs-status", c.status === "live" ? "Live now" : c.status === "concept" ? "Concept project" : "Launching soon");
+    set("cs-status", c.status === "live" ? "Live now" : c.status === "concept" ? "Concept project" : "Launching 2027");
     document.getElementById("cs-hero").dataset.status = c.status;
     document.getElementById("cs-result-block").hidden = !c.result;
     document.getElementById("cs-gallery").classList.remove("is-grid");
@@ -7757,7 +8104,7 @@
       li.append(name, use);
       fonts.appendChild(li);
     });
-    document.getElementById("cs-system-block").hidden = !((c.palette || []).length || c.rich);
+    document.getElementById("cs-system-block").hidden = !((c.palette || []).length || (c.rich && c.rich.system));
 
     // Tools
     const list = document.getElementById("cs-built");
@@ -7772,10 +8119,11 @@
       visit.href = c.url;
       visit.textContent = c.visitLabel || "Visit the site ↗";
       visit.removeAttribute("aria-disabled");
+      visit.hidden = false;
     } else {
+      // No live link yet: the status is already in the hero, so the button steps aside
       visit.removeAttribute("href");
-      visit.textContent = "Launching soon";
-      visit.setAttribute("aria-disabled", "true");
+      visit.hidden = true;
     }
 
     fillRich(c);
@@ -7812,6 +8160,39 @@
       new Image().src = OLO_IMAGES + CASES.olona.rich.heroDesktop.src;
     }, 2000);
   });
+
+  // Footer horizon: the sun rises as the page reaches its end (still on reduced motion)
+  const horizon = document.getElementById("horizon");
+
+  if (horizon) {
+    const calmSky = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let hzQueued = false;
+
+    const setRise = () => {
+      hzQueued = false;
+
+      if (calmSky.matches) {
+        horizon.style.setProperty("--rise", "1");
+        return;
+      }
+
+      const box = horizon.getBoundingClientRect();
+      const seen = (window.innerHeight - box.top) / box.height;
+      const rise = Math.min(1, Math.max(0, seen));
+      horizon.style.setProperty("--rise", rise.toFixed(3));
+    };
+
+    const queueRise = () => {
+      if (!hzQueued) {
+        hzQueued = true;
+        requestAnimationFrame(setRise);
+      }
+    };
+
+    window.addEventListener("scroll", queueRise, { passive: true });
+    window.addEventListener("resize", queueRise);
+    setRise();
+  }
 
   // Olona clips: play only while on screen and the sheet is open
   const cloVideos = [];
