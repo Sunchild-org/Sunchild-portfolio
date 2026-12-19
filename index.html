@@ -4456,6 +4456,13 @@
     display: none !important;
   }
 
+  /* Olona's own menu bar sits at the top of its picture, so start the picture below the phone's camera island */
+  .shot[data-page="house"] {
+    top: calc(var(--dw) * 0.14);
+    height: calc(100% - var(--dw) * 0.14);
+    box-shadow: 0 calc(var(--dw) * -0.14) 0 0 #1c1a19;
+  }
+
   /* The action buttons always sit above the content, including the facts card */
   .case-sheet .cs-actions {
     z-index: 6;
