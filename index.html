@@ -4456,6 +4456,11 @@
     display: none !important;
   }
 
+  /* The action buttons always sit above the content, including the facts card */
+  .case-sheet .cs-actions {
+    z-index: 6;
+  }
+
   /* Every image is there from the start: no fade or slide on scroll */
   .is-olona .csx-reveal {
     opacity: 1 !important;
@@ -4518,10 +4523,6 @@
   }
 
   .olo-browser {
-    position: absolute;
-    left: 0;
-    top: 9%;
-    width: 76%;
     border-radius: 12px;
     border: 1px solid #2A2A2E;
     background: #141416;
@@ -4550,12 +4551,10 @@
     height: auto;
   }
 
+  /* On phones the hero shows the desktop site alone; the phone joins it on desktop */
   .olo-phone {
-    position: relative;
-    display: block;
-    width: 52%;
-    margin-left: auto;
-    border-radius: 26px;
+    display: none;
+    border-radius: 22px;
     border: 4px solid #161618;
     overflow: hidden;
     background: #161618;
@@ -4869,18 +4868,12 @@
       padding-bottom: 8%;
     }
 
-    .olo-browser {
-      position: static;
-      width: auto;
-    }
-
     .olo-phone {
+      display: block;
       position: absolute;
       right: 5%;
       bottom: 0;
       width: 33%;
-      margin-left: 0;
-      border-radius: 22px;
     }
 
     .csx-facts.is-five {
@@ -7805,6 +7798,13 @@
         });
       }, { root: csScroll, threshold: 0.12 })
     : null;
+
+  // Warm up the Olona hero picture once the page has settled, so it is ready when the sheet opens
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      new Image().src = OLO_IMAGES + CASES.olona.rich.heroDesktop.src;
+    }, 2000);
+  });
 
   // Olona clips: play only while on screen and the sheet is open
   const cloVideos = [];
